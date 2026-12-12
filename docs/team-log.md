@@ -126,6 +126,72 @@ Controller session on the operator's Mac mini. Times are Pacific.
 - The repository must be public for submission. Two contributors' email addresses appear in commit author fields and need their consent first.
 - The submission video has no owner yet.
 
+## Downlink, order book and open books · December 12, 2 PM hour
+
+Controller session on the operator's Mac mini. Times are Pacific.
+
+| Decision | Reason | What to do |
+| --- | --- | --- |
+| Run two ground dishes at full size | Compute is paid only up to the bandwidth of the dish in view. About half the compute fleet had been unpaid behind one small dish. | The governor upgrades the smallest dish before flying more compute. One hub is paid for at most 375 PFLOP, about 50 of our compute stations. |
+| Buy repair parts in orbit | Another company sells them at our hub for $3,000 per tonne. Earth parts cost more before lift, and scrapping a stage loses score. | The governor buys from the order book when stock is low and only then recycles a stage. |
+| Repair spent stages from surplus parts | One test repair restored 25 points for 9 t of parts. The score counts a stage at about $386,000 times its health. | Stations are repaired first. Stages never draw the reserve below 30 t. |
+| Keep a margin of safety before each flight | Prices fall as every team adds supply, and the score keeps most of a station's cost but none of the fuel. | A flight is bought only when the part of its cost the score does not keep is earned back three times over in the time left. Otherwise hold cash and repay the credit line. |
+| Take backing from other teams with no promised return | The operator asked for private investment and open books. A license contract moves cash when accepted. | The public offer promises open books, our software and a ledger entry. A repayable note is not offered unless the operator approves its wording. |
+| Test a contract's delivery before accepting it | A $1 power service contract lapsed because the buyer never drew the power. It left one default on our record. | The partner desk accepts only license contracts that pay us. The controller decides everything else. |
+
+### What we measured
+
+- One 150 Mbps dish carries 125 PFLOP for the whole company at a hub (1,200 kbps per PFLOP). A pad's dish tops out at 450 Mbps.
+- The home dish sees the hub on about two ticks in three. Out of view, stations fall back to a rival's public 150 Mbps dish for a small fee. A second dish 180 degrees of longitude away covers the gap.
+- The first dish upgrade raised compute income from about $12,000 to about $21,000 per tick on the next tick. With both dishes at full size, income reached about $52,000 per tick.
+- Earth refuses to sell rare-earth ore and refined rare earths. Power and compute modules cannot be fabricated in orbit without them.
+- The six contract types cover commodities, power, licenses and survey data. None covers a packed kit, so a ride for another team's kit relies on cargo transfers each way.
+- The public board shows which scores are hardware and which are cash. At 2:20 PM we held the most hardware in orbit of any company.
+
+### Running it
+
+- `python -m groundseg.partner_desk` accepts license contracts in which another company pays us and logs each one. Run one copy only.
+- The governor now also upgrades dishes, restocks parts from the order book and repairs stages. It needs no extra commands.
+
+## Collision cascade and the loss of the fleet · December 12, 2:20 to 2:40 PM
+
+Controller session on the operator's Mac mini. Times are Pacific.
+
+| Decision | Reason | What to do |
+| --- | --- | --- |
+| Stop all launches and repay the credit line | The operator ordered it at 2:25 PM as a third debris storm grew. | Done. The debt is zero. `data/launch.hold` stays in place and the governor is stopped. Do not restart it or launch without the operator's yes. |
+| Balance comes before growth | The whole fleet sat in one orbit and was lost in about ten minutes. | Any rebuild needs the operator's approval per flight, insured kits, repair supplies on board, cash held back and a rule that packs stations into kits when debris rises. |
+| Pause investment, ride, kit and insurance offers | The open books changed completely. | Comms paused them. License contracts that pay us are still accepted by the partner desk. |
+| Offer half the scrap metal on the order book | The operator asked to cut to cash. Nothing is spent and the order can be cancelled. | 500 t is on offer at the hub. The rest stays as repair feedstock. |
+
+### What happened
+
+- A storm began at the 400 km hub at about 2:22 PM. Wear rose from about 0.5% to over 1% of health per tick.
+- Worn stations broke up. The telemetry field `recent_impacts` shows each breakup adding 7 to 10 t of debris, which wore the rest faster. Debris reached 107 t.
+- Every station was destroyed or wrecked by about 2:33 PM. The controller scrapped the wrecks into about 1,000 t of metal. The score fell to roughly the value of a company that never launched.
+- Other companies in the same orbit were hit. World compute supply fell by about 60% and prices doubled.
+
+### What went wrong in the controller
+
+- All hardware sat in one orbit, and the fleet itself fed the cascade.
+- Kits were not insured. Insurance is chosen at build time, costs 8% and pays 45%.
+- No avionics were in orbit, so nothing below 65% health could be repaired.
+- A rule added at 2:21 PM repaired spent stages and used about 90 t of repair parts minutes before the storm.
+- Launches were not gated on the debris level. Three flights flew into the storm.
+- The operator's question about collision risk at 2:17 PM went unanswered for eight minutes.
+
+### What we measured
+
+- The public catalog lists `orbital_debris_t` and `collision_risk_pct` for every orbit. All four low orbits showed 100% risk. Geostationary orbit showed under 1 t.
+- A station can be packed back into a kit only above 50% health, and repaired without avionics only above 65%. At 0.75% per tick the drop from 93% to 65% takes under two minutes of real time.
+- Repair parts on the order book sold out within minutes of the storm.
+- Debris fell from 107 t to 78 t in about 56 ticks while collisions were still adding to it.
+
+### Open
+
+- Whether to fly one small insured recovery flight once debris is low and falling. The operator decides.
+- Whether insured kits pay out on debris collisions. Ask the organizers.
+
 ## Recording a planning discussion
 
 Append a dated entry with the topic and time in Pacific time. Summarize the outcome in plain language. Keep alternatives separate from decisions. If a speaker, deadline or assignment is unclear, mark it open. If a decision changes, link the earlier entry and explain why.
