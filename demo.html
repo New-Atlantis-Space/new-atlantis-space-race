@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>New Atlantis</title>
+<title>New Atlantis · The 2:34 PM presentation (archived)</title>
 <meta name="claude:search" content="Wrap-up site for New Atlantis, a space company run by Claude agents in a simulated orbital economy. It shows a failed repair in orbit and the shipyard mission that fixed it, a company value chart through a debris storm, a retro, how the controller works, the team and the day's timeline, evidence for judges and a presenter teleprompter. Dark space theme with Earth's horizon.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -174,8 +174,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 .pgo{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600;min-width:120px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}nav{transition:none}}
 </style>
-</head>
-<body>
+<meta name="robots" content="noindex"><style>#archived{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:15;max-width:calc(100% - 24px);width:max-content;box-sizing:border-box;padding:9px 16px;border-radius:999px;background:rgba(9,14,28,.94);border:1px solid rgba(140,170,220,.35);color:#dbe3f1;font:500 13px/1.4 Inter,system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.45);text-align:center}#archived b{color:#fff}#archived a{color:#7fd4ff;text-decoration:none;white-space:nowrap}#archived a:hover{text-decoration:underline}@media(max-width:560px){#archived{border-radius:14px;bottom:10px;font-size:12px}}</style></head>
+<body><div id="archived" role="note"><b>Archived page</b> · as it stood at 2:34 PM on December 12, just after the fleet was lost. We finished at $56.6M, rank 6 of 128. <a href="./">Read the full story →</a></div>
 <nav id="nav"><div class="wrap">
   <a class="brand" href="#top">New Atlantis</a>
   <div class="links"><a href="#story">Story</a><a href="#storm">Storm</a><a href="#retro">Retro</a><a href="#how">How it works</a><a href="#ops">Ops & Setup</a><a href="#team">Team</a><a href="#judges">Evidence</a></div>
@@ -189,7 +189,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   <p class="sub">A space company run by Claude agents. It grew to $29.8M in orbit, survived one debris storm, and lost its whole fleet to a second.</p>
   <div class="stats">
     <div><b id="sPeak">$29.8M</b><span>peak value</span></div>
-    <div><b>3rd</b><span>best leaderboard rank</span></div>
+    <div><b>2nd</b><span>best rank, without disqualified teams</span></div>
     <div><b id="sLaunch">42 / 42</b><span>launches to orbit</span></div>
     <div><b id="sNev" style="color:var(--red)">$4.1M</b><span>final value, after the chain reaction</span></div>
   </div>
@@ -214,7 +214,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   <div class="chartbox"><svg id="chart" role="img" aria-label="Company value over the match, with the debris storm marked"></svg></div>
   <div class="trio">
     <div><b>$9.4M → $5.7M</b><span>first storm. Avionics flown up, fleet repaired</span></div>
-    <div class="c"><b id="tPeak">$29.8M</b><span>peak, at rank 3</span></div>
+    <div class="c"><b id="tPeak">$29.8M</b><span>peak, at rank 2</span></div>
     <div class="r"><b id="tNow">$29.8M → $4.1M</b><span>chain reaction. Every station in our one orbit destroyed</span></div>
   </div>
 </div></section>
@@ -459,13 +459,13 @@ const SC={video:[
  [11,"Then a rival's collision filled our orbit with debris, wiping thirty-nine percent of our value. We diagnosed missing avionics from the receipts, flew them up, and recovered.","Storm chart","Debris storm recovery"],
  [10,"Behind the scenes, we recorded a forty-one-minute team philosophy brainstorm and fed the transcript straight into our agents — turning human strategy into live pricing and fleet rules.","Ops & Setup section","Voice-to-agent steering"],
  [10,"One single-writer controller logs every order and receipt, while our GitHub org and signed-in Azure dashboards keep the whole team synced on ops and live telemetry.","Dashboards split view","Mac mini + Azure + GitHub"],
- [8,`We peaked at ${M(S.peak??29.8)} and third place. Then a debris chain reaction in our one orbit took the whole fleet. Every decision is on record, and the lesson is clear: spread the fleet.`,"Storm chart, second band, then Retro",`${M(S.peak??29.8)} → ${M(nev)}`]],
+ [8,`We peaked at ${M(S.peak??29.8)} and second place. Then a debris chain reaction in our one orbit took the whole fleet. Every decision is on record, and the lesson is clear: spread the fleet.`,"Storm chart, second band, then Retro",`${M(S.peak??29.8)} → ${M(nev)}`]],
 walk:[
  [10,"Getting to orbit was easy. Keeping a business alive up there is where the intelligence matters.","Site top","Hook"],
  [18,"Our first repair failed: no robot in orbit. The agent designed a shipyard mission, and the same repair reached 99 percent.","Replay 2672 to 2736","Recovery"],
  [18,"A rival's collision then filled our orbit with debris. Repairs failed until we learned they need avionics. We flew them up and recovered. Later a chain reaction in that same orbit took the whole fleet.","Storm chart","Two storms"],
  [22,"Three teammates worked asynchronously: a 41-minute voice brainstorm steered Claude Fable agents, a GitHub org coordinated branches and issues, one Mac mini held the single-writer ledger, and signed-in Azure Static Web Apps hosted our planner and 10-second live telemetry.","Ops & Setup diagram + Dashboards","Human & agent ops"],
- [22,`Every order goes into a ledger before it's sent and finishes only on its receipt. We grew from 4.1 to ${M(S.peak??29.8)} and third place, and ended at ${M(nev)}. One orbit was the risk we didn't price.`,"Storm chart, then Retro","Business and retro"]]};
+ [22,`Every order goes into a ledger before it's sent and finishes only on its receipt. We grew from 4.1 to ${M(S.peak??29.8)} and second place, and ended at ${M(nev)}. One orbit was the risk we didn't price.`,"Storm chart, then Retro","Business and retro"]]};
 let mode="video",t=0,run=false,last=0,raf=0;
 const B=()=>SC[mode],T=()=>B().reduce((a,b)=>a+b[0],0),f=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
 const idx=()=>{let s=0;for(let i=0;i<B().length;i++){if(t<s+B()[i][0])return i;s+=B()[i][0]}return B().length-1};

@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New Atlantis · The 2 PM demo (archived)</title>
+<meta name="claude:search" content="Demo and wrap-up site for New Atlantis, a space company run by Claude agents in a simulated orbital economy. It tells the story of a failed repair in orbit, a shipyard mission and a debris storm recovery, with a company value chart, architecture, team journey, a timed rehearsal teleprompter for a 60-second video and a judge walkthrough, and an evidence list for judges. Dark space theme with an Earth and orbit illustration.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#070b16;--bg2:#0c1324;--panel:#111a30;--line:#24324f;--ink:#eef2f8;--mute:#a3afc6;--earth:#2f7bff;--sky:#5fd3ff;--fail:#ff5b4a;--sun:#fff4d6;--title:"Space Grotesk",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--title);line-height:1.08;margin:0 0 .5em;font-weight:600}
+h1{font-size:clamp(34px,4.6vw,54px);letter-spacing:-.01em}
+h2{font-size:clamp(28px,3.4vw,42px)}
+h3{font-size:20px}
+p{margin:0 0 1em;max-width:68ch}
+a{color:var(--sky)}
+code,kbd{font:14px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}
+.band{padding-block:clamp(36px,5vw,80px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);font-size:18px}
+.alt{background:var(--bg2)}
+nav{position:sticky;top:0;z-index:5;background:rgba(7,11,22,.92);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+nav .wrap{display:flex;gap:6px;align-items:center;padding:8px max(5vw,16px);overflow-x:auto}
+nav b{font-family:var(--title);margin-right:12px;white-space:nowrap}
+nav a{flex:none;color:var(--mute);text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px}
+nav a:hover,nav a:focus-visible{color:var(--ink);background:var(--panel)}
+.live{margin-left:auto;flex:none;font-size:13px;color:var(--mute);white-space:nowrap}
+.live i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--sky);margin-right:6px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero svg{width:100%;height:auto;display:block}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:26px 0 14px}
+.figs div{background:var(--bg);padding:14px 16px}
+.figs b{display:block;font:600 clamp(26px,3vw,36px)/1.1 var(--title)}
+.figs span{color:var(--mute);font-size:14px}
+.note{color:var(--mute);font-size:14px}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.hero svg{max-height:380px}}
+
+/* story steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px;counter-reset:s}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column}
+.step .t{font:600 14px var(--title);color:var(--mute)}
+.step h3{margin:.3em 0 .4em}
+.step p{font-size:15px;color:var(--mute);margin-bottom:12px}
+.rc{margin-top:auto;font:13px/1.45 ui-monospace,Menlo,monospace;background:#060a14;border-radius:8px;padding:10px;border-left:3px solid var(--sky);overflow-wrap:anywhere}
+.step.bad .rc{border-left-color:var(--fail)}
+.step.bad h3{color:var(--fail)}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+
+/* chart */
+.chart{position:relative;margin-top:24px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:8px}
+#chart{width:100%;height:clamp(300px,40vw,440px);display:block}
+.storm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:22px}
+.storm b{display:block;font:600 26px/1.15 var(--title)}
+.storm span{color:var(--mute);font-size:15px}
+@media(max-width:760px){.storm{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* architecture */
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:26px;align-items:stretch}
+.node{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;position:relative}
+.node h3{font-size:18px;margin-bottom:.35em}
+.node p{font-size:14.5px;color:var(--mute);margin:0}
+.node.key{border-color:var(--sky)}
+.arrow{display:flex;align-items:center;justify-content:center;color:var(--sky);font-size:22px}
+.flow{grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr) 34px minmax(0,1fr) 34px minmax(0,1fr) 34px minmax(0,1fr)}
+.side{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+@media(max-width:980px){.flow{grid-template-columns:1fr}.arrow{transform:rotate(90deg);height:30px}.side{grid-template-columns:1fr}}
+.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:30px}
+.who div{border-top:3px solid var(--c);padding-top:12px}
+.who ul{margin:0;padding-left:18px;color:var(--mute);font-size:15px}
+.who li{margin-bottom:4px}
+@media(max-width:760px){.who{grid-template-columns:1fr}}
+
+/* journey */
+.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:24px 0 30px}
+.roles div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.roles b{font:600 22px var(--title);display:block}
+.roles em{font-style:normal;color:var(--sky);font-size:14px}
+.roles p{font-size:14.5px;color:var(--mute);margin:.5em 0 0}
+@media(max-width:760px){.roles{grid-template-columns:1fr}}
+.tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--line);margin-left:6px}
+.tl li{position:relative;padding:0 0 16px 22px;display:grid;grid-template-columns:118px minmax(0,1fr) auto;gap:4px 14px;align-items:baseline}
+.tl li::before{content:"";position:absolute;left:-7px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--bg2);border:2px solid var(--c,var(--mute))}
+.tl time{color:var(--mute);font-size:14px}
+.chip{font-size:12.5px;padding:2px 9px;border-radius:99px;border:1px solid var(--c);color:var(--c);white-space:nowrap}
+@media(max-width:620px){.tl li{grid-template-columns:1fr}.chip{justify-self:start}}
+.lessons{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:20px}
+.lessons div{border-left:3px solid var(--fail);padding:4px 0 4px 14px;color:var(--mute);font-size:15px}
+.lessons b{color:var(--ink);display:block}
+
+/* rehearse */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+button{font:500 15px Inter,system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--sky)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button[aria-pressed=true]{background:var(--sky);color:#041019;border-color:var(--sky)}
+.go{background:var(--sun);color:#1a1405;border-color:var(--sun);font-weight:600;min-width:110px}
+.stage{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px}
+.prompter{background:#04070f;border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,34px);display:flex;flex-direction:column;min-height:400px}
+.clock{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.clock b{font:600 clamp(44px,6vw,72px)/1 var(--title);font-variant-numeric:tabular-nums}
+.clock span{color:var(--mute)}
+.bar{display:flex;gap:3px;margin:16px 0 22px;height:10px}
+.bar i{flex:var(--w);background:var(--line);border-radius:4px;position:relative;overflow:hidden}
+.bar i u{position:absolute;inset:0;width:0;background:var(--sky)}
+.bar i.over u{background:var(--fail)}
+.say{font:500 clamp(22px,2.6vw,32px)/1.3 var(--title);margin-bottom:18px}
+.meta{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:15px;color:var(--mute);margin-top:auto}
+.meta b{color:var(--ink);font-weight:600}
+.cap{display:inline-block;background:#000;color:#fff;padding:2px 8px;border-radius:4px;font-weight:600}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.beats{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.beats button{width:100%;text-align:left;height:auto;padding:10px 14px;display:grid;grid-template-columns:70px minmax(0,1fr);gap:10px;line-height:1.35}
+.beats button span{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
+.beats button[aria-current=true]{border-color:var(--sky);background:#0f2236}
+@media(max-width:900px){.stage{grid-template-columns:1fr}}
+
+/* judges */
+.ev{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:24px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.card h3{font-size:18px;margin:0}
+.card p{font-size:14.5px;color:var(--mute);margin:0}
+.cmd{display:flex;gap:8px;align-items:center;background:#04070f;border-radius:8px;padding:6px 6px 6px 10px;margin-top:auto}
+.cmd code{flex:1}
+.cmd button{min-height:36px;padding:0 10px;font-size:13px}
+.ok{color:var(--sky)}.warn{color:var(--fail)}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font:600 18px var(--title);min-height:30px}
+details p{color:var(--mute);margin:.6em 0 0}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.spin{animation:none!important}}
+.spin{transform-origin:300px 640px;animation:orbit 120s linear infinite}
+@keyframes orbit{to{transform:rotate(-360deg)}}
+</style>
+<meta name="robots" content="noindex"><style>#archived{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:15;max-width:calc(100% - 24px);width:max-content;box-sizing:border-box;padding:9px 16px;border-radius:999px;background:rgba(9,14,28,.94);border:1px solid rgba(140,170,220,.35);color:#dbe3f1;font:500 13px/1.4 Inter,system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.45);text-align:center}#archived b{color:#fff}#archived a{color:#7fd4ff;text-decoration:none;white-space:nowrap}#archived a:hover{text-decoration:underline}@media(max-width:560px){#archived{border-radius:14px;bottom:10px;font-size:12px}}</style></head>
+<body><div id="archived" role="note"><b>Archived page</b> · as it stood at 2:00 PM on December 12, half an hour before the fleet was lost. We finished at $56.6M, rank 6 of 128. <a href="./">Read the full story →</a></div>
+<nav aria-label="Sections"><div class="wrap">
+  <b>New Atlantis</b>
+  <a href="#story">Story</a><a href="#storm">Storm</a><a href="#how">How it works</a><a href="#journey">Journey</a><a href="#rehearse">Rehearse</a><a href="#judges">For judges</a>
+  <span class="live" id="stamp"><i></i>Recorded receipts</span>
+</div></nav>
+
+<header class="band"><div class="wrap hero">
+  <div>
+    <h1>Our first repair in orbit failed. So we built a shipyard.</h1>
+    <p class="lede">New Atlantis is a space company run by Claude agents in the Space Race simulation. One controller on one Mac mini launches, repairs and invests on its own, logs a reason for every order and counts nothing done until the simulator's receipt comes back.</p>
+    <div class="figs">
+      <div><b id="fNev">$17.3M</b><span id="fNevSub">company value, from $4.15M</span></div>
+      <div><b id="fRank">3 of 93</b><span>rank on the leaderboard</span></div>
+      <div><b id="fLaunch">22 of 22</b><span>launches reached orbit</span></div>
+      <div><b id="fRepair">221</b><span>confirmed repairs in orbit</span></div>
+    </div>
+    <p class="note" id="fNote">Snapshot from the controller's ledger.</p>
+  </div>
+  <svg viewBox="0 0 600 520" role="img" aria-labelledby="heroT">
+    <title id="heroT">Earth with the New Atlantis fleet in the 400 km orbit, the Bensalem station beside the Joabin service yard, and debris</title>
+    <defs>
+      <radialGradient id="earth" cx="40%" cy="20%" r="80%"><stop offset="0" stop-color="#3d8bff"/><stop offset=".55" stop-color="#123f8f"/><stop offset="1" stop-color="#061331"/></radialGradient>
+      <radialGradient id="atmo" cx="50%" cy="50%" r="50%"><stop offset=".86" stop-color="#5fd3ff" stop-opacity="0"/><stop offset=".93" stop-color="#5fd3ff" stop-opacity=".45"/><stop offset="1" stop-color="#5fd3ff" stop-opacity="0"/></radialGradient>
+      <linearGradient id="panel" x1="0" x2="1"><stop offset="0" stop-color="#2a4a8f"/><stop offset="1" stop-color="#16295a"/></linearGradient>
+      <linearGradient id="hull" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f4f6fb"/><stop offset="1" stop-color="#9aa7bf"/></linearGradient>
+    </defs>
+    <g fill="#fff" opacity=".7"><circle cx="40" cy="40" r="1.2"/><circle cx="130" cy="90" r=".9"/><circle cx="520" cy="60" r="1.3"/><circle cx="460" cy="140" r=".8"/><circle cx="80" cy="200" r="1"/><circle cx="560" cy="230" r=".9"/><circle cx="250" cy="30" r=".8"/><circle cx="350" cy="110" r="1.1"/><circle cx="20" cy="320" r=".9"/><circle cx="590" cy="360" r="1"/></g>
+    <circle cx="300" cy="900" r="560" fill="url(#atmo)"/>
+    <circle cx="300" cy="900" r="520" fill="url(#earth)"/>
+    <path d="M60 470 q60 -30 120 -10 q40 14 90 -6 q50 -18 110 4" fill="none" stroke="#7fb2ff" stroke-opacity=".35" stroke-width="10" stroke-linecap="round"/>
+    <path d="M330 430 q40 -14 90 0 q30 8 70 -4" fill="none" stroke="#7fb2ff" stroke-opacity=".25" stroke-width="8" stroke-linecap="round"/>
+    <ellipse cx="300" cy="640" rx="372" ry="372" fill="none" stroke="#5fd3ff" stroke-opacity=".35" stroke-dasharray="2 6"/>
+    <g class="spin" id="fleet"></g>
+    <g id="debris" fill="#ff5b4a"></g>
+    <g transform="translate(250 205)">
+      <ellipse cx="40" cy="74" rx="120" ry="10" fill="#000" opacity=".25"/>
+      <rect x="-118" y="10" width="96" height="40" rx="3" fill="url(#panel)" stroke="#6f8fd6" stroke-width="1"/>
+      <path d="M-94 10v40M-70 10v40M-46 10v40M-118 30h96" stroke="#6f8fd6" stroke-width=".8"/>
+      <rect x="62" y="10" width="96" height="40" rx="3" fill="url(#panel)" stroke="#6f8fd6" stroke-width="1"/>
+      <path d="M86 10v40M110 10v40M134 10v40M62 30h96" stroke="#6f8fd6" stroke-width=".8"/>
+      <rect x="-22" y="27" width="84" height="6" fill="#9aa7bf"/>
+      <rect x="0" y="0" width="40" height="62" rx="6" fill="url(#hull)"/>
+      <rect x="0" y="38" width="40" height="24" rx="0" fill="#7d8aa3" opacity=".5"/>
+      <rect x="8" y="10" width="24" height="8" rx="2" fill="#5fd3ff"/>
+      <text x="20" y="-12" text-anchor="middle" fill="#eef2f8" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="600">Bensalem-1</text>
+      <text x="20" y="90" text-anchor="middle" fill="#5fd3ff" font-family="Inter, sans-serif" font-size="13">repaired to 99%</text>
+    </g>
+    <g transform="translate(445 300)">
+      <rect x="-22" y="-14" width="44" height="28" rx="5" fill="url(#hull)"/>
+      <path d="M22 0 L48 -20 L66 -6" fill="none" stroke="#dfe5ef" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="66" cy="-6" r="5" fill="#5fd3ff"/>
+      <path d="M-22 0 h-16" stroke="#9aa7bf" stroke-width="4"/>
+      <text x="6" y="36" text-anchor="middle" fill="#eef2f8" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="600">Joabin yard</text>
+    </g>
+    <text x="40" y="128" fill="#ff5b4a" font-family="Inter, sans-serif" font-size="13">debris</text>
+  </svg>
+</div></header>
+
+<section class="band alt" id="story"><div class="wrap">
+  <h2>The simulator refused the repair. The agent read why and changed the plan.</h2>
+  <p class="lede">Debris wore our first station down to 75 percent. Nothing robotic was in that orbit, so the repair failed. Sixty ticks later a heavy lifter delivered a service yard, and the same repair went through.</p>
+  <div class="steps">
+    <div class="step"><span class="t">Tick 2601</span><h3>First orbit</h3><p>One compute station on our own ascent guidance, then handed to its onboard keeper.</p><div class="rc">ORBIT ACHIEVED 179 x 221 km, inclination 51.6°</div></div>
+    <div class="step bad"><span class="t">Tick 2672</span><h3>Repair fails</h3><p>The station is at 75% after debris strikes. The order goes out and comes back refused.</p><div class="rc">requires co-located robotic capability (Fabricator, ShipyardCore, or FrameMobile rover)</div></div>
+    <div class="step"><span class="t">Ticks 2673 to 2735</span><h3>Design and fly a shipyard</h3><p>A heavy lifter, a service yard and four power stations are designed, built, launched and deployed. Every craft gets the keeper.</p><div class="rc">ORBIT ACHIEVED flt-38895, 5 kits deployed at leo_return</div></div>
+    <div class="step"><span class="t">Tick 2736</span><h3>Repaired</h3><p>The same order, now with a yard and parts in orbit.</p><div class="rc">robotic repair restored asm-38787 to 99% (+25%, 15.0 kWh, 1.24t parts)</div></div>
+  </div>
+  <p class="note" style="margin-top:16px">Between those ticks the match server rolled back about 40 ticks. The controller saw the stream epoch change and replayed the lost orders from its ledger, with no duplicate.</p>
+</div></section>
+
+<section class="band" id="storm"><div class="wrap">
+  <h2 id="stormH">A rival's collision cut our value by nearly 40%. It has more than tripled since.</h2>
+  <p class="lede">Company value from first launch to now. The red band is the debris storm in our orbit. The first mass repairs failed for lack of avionics. The controller read those receipts, flew avionics and parts, scrapped dead stages into metal and repaired the fleet at our own yard.</p>
+  <div class="chart"><svg id="chart" role="img" aria-label="Company value over match ticks, with the debris storm marked"></svg></div>
+  <div class="storm">
+    <div><b>$9.4M → $5.7M</b><span>value lost while debris wore the fleet about 0.6% per tick</span></div>
+    <div><b>Avionics</b><span>the missing part. Deep repairs need it below 65% health</span></div>
+    <div><b>One flight</b><span>the sun-synchronous trial that lost four craft and stopped expansion there</span></div>
+    <div><b id="sNow">$17.3M</b><span>value now, past the pre-storm peak</span></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="how"><div class="wrap">
+  <h2>One writer, a ledger before every order, a keeper on every craft.</h2>
+  <p class="lede">Fast deterministic code handles the stream and the orders. Claude agents design missions and write new rules. The simulator's receipt is the only proof that anything happened.</p>
+  <div class="flow">
+    <div class="node"><h3>Recorder</h3><p>Saves every stream packet to SQLite with a resumable cursor. Survives reconnects, gaps and server rollbacks.</p></div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="node key"><h3>Governor</h3><p>The single live writer, behind a lock. Picks each flight's cargo from forecast prices, reinvests above a cash floor, repairs and scraps.</p></div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="node"><h3>Ledger</h3><p>Writes each order with an idempotency key and its reason before sending. HTTP 200 means queued, not done.</p></div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="node"><h3>Space Race</h3><p>The simulator runs the order and answers with an action receipt on the stream.</p></div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="node key"><h3>Receipt</h3><p>Matched to its order. Only now is it done. Failures become new rules.</p></div>
+  </div>
+  <div class="side">
+    <div class="node"><h3>Onboard keeper</h3><p id="kNote">Our own program on every craft, spent stages included. Matches load to power and heat, isolates coolant leaks, dodges conjunctions. Six versions, each with a logged reason.</p></div>
+    <div class="node"><h3>MCP recon</h3><p id="mNote">A read-only loop through the Space Race MCP reads standings, contracts and the peer market. It cannot send orders. Every call is logged.</p></div>
+    <div class="node"><h3>Ground and cloud views</h3><p>A local live dashboard on the Mac mini and a signed-in Azure Static Web Apps viewer fed by a filtered snapshot relay.</p></div>
+  </div>
+  <div class="who">
+    <div style="--c:var(--sun)"><h3>Humans decided</h3><ul><li>The name and the single-writer rule</li><li>Budget, cash floor and the one credit draw</li><li>The business objective</li><li>Every public message</li></ul></div>
+    <div style="--c:var(--earth)"><h3>Claude agents built</h3><ul><li>All of the code and flight programs</li><li>The shipyard mission after the failed repair</li><li>New storm rules, written live</li><li>The physics audit and test harness</li></ul></div>
+    <div style="--c:var(--sky)"><h3>Runs on its own</h3><ul><li>Flight choice, cargo and timing</li><li>Repairs, scrapping and supply runs</li><li>Rollback detection and replay</li><li>The keeper on each craft, with no ground contact</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band" id="journey"><div class="wrap">
+  <h2>Three people and their agents, from a recorded brainstorm to a fleet.</h2>
+  <p class="lede">The name comes from Francis Bacon's New Atlantis, where the Merchants of Light trade in knowledge. It still fits whatever the company becomes, and it gave every decision a voice: our stations are Bensalem, Salomon and Joabin.</p>
+  <div class="roles">
+    <div><b>Fadi</b><em>Operator and live controller</em><p>Mac mini ground segment, the ledger, flight programs, the governor, dashboards and Azure hosting.</p></div>
+    <div><b>Ben</b><em>Strategy and demo</em><p>The business objective, the agent loop proposal and the public voice of the company.</p></div>
+    <div><b>Domi</b><em>Ground segment and physics</em><p>The telemetry recorder and its tests, the physics audit, the playbook, swarm decision rights and the deal desk.</p></div>
+  </div>
+  <ol class="tl" id="tl"></ol>
+  <h3 style="margin-top:30px">What we paid to learn</h3>
+  <div class="lessons">
+    <div><b>A test stand pass is not a forecast.</b>Try a new orbit with one flight first.</div>
+    <div><b>Accepted is not done.</b>Wait for the receipt.</div>
+    <div><b>Carry avionics.</b>Parts alone do not fix a badly worn station.</div>
+    <div><b>Spent stages become debris.</b>Give them the keeper or scrap them.</div>
+    <div><b>Metered telemetry adds up.</b>Use the stream, not full pulls.</div>
+  </div>
+</div></section>
+
+<section class="band alt" id="rehearse"><div class="wrap">
+  <h2>Rehearse against the clock.</h2>
+  <p class="lede">Press Start or the space bar and read the line on screen. The bar turns red when you run long. Click any beat to jump to it.</p>
+  <div class="tabs" role="group" aria-label="Script">
+    <button id="tVideo" aria-pressed="true">60-second video</button>
+    <button id="tWalk" aria-pressed="false">90-second judge walkthrough</button>
+  </div>
+  <div class="stage">
+    <div class="prompter" aria-live="polite">
+      <div class="clock"><b id="clk">0:00.0</b><span id="clkOf">of 0:55</span></div>
+      <div class="bar" id="bar"></div>
+      <div class="say" id="say"></div>
+      <div class="meta">
+        <b>Screen</b><span id="scr"></span>
+        <b>Caption</b><span><span class="cap" id="cap"></span></span>
+        <b>Next</b><span id="nxt"></span>
+      </div>
+      <div class="ctl">
+        <button class="go" id="go">Start</button>
+        <button id="back">Back 5 s</button>
+        <button id="reset">Reset</button>
+      </div>
+    </div>
+    <ol class="beats" id="beats"></ol>
+  </div>
+</div></section>
+
+<section class="band" id="judges"><div class="wrap">
+  <h2>Everything a judge asked for, and where to find it.</h2>
+  <p class="lede">Run these on the operator machine. The replay and report commands only read local files and send nothing.</p>
+  <div class="ev" id="ev"></div>
+  <h3 style="margin-top:36px">Questions we expect</h3>
+  <div id="qa"></div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <span>New Atlantis · Systems of Intelligence hackathon · December 12, 2026</span>
+  <span>Every figure on this page comes from the controller's recorded receipts. Refresh with <code>python deploy/build_demo.py</code></span>
+</div></footer>
+
+<script id="snap" type="application/json">{"at":"2:00 PM","tick":4286,"match_ticks":10080,"nev":19.2,"start_nev":4.15,"rank":4,"companies":93,"craft":110,"health":98,"launches":24,"scrubs":2,"repairs":258,"mcp_calls":120,"mcp_errors":0,"mcp_p50":309,"history":[[2501,4.146],[2506,4.146],[2510,4.146],[2514,4.146],[2518,4.146],[2522,4.146],[2527,4.146],[2531,4.146],[2535,4.146],[2539,4.146],[2543,4.146],[2547,4.146],[2552,4.146],[2556,4.146],[2560,4.146],[2564,4.146],[2568,4.146],[2573,4.146],[2577,4.146],[2581,4.146],[2585,4.146],[2589,4.144],[2593,4.079],[2598,3.986],[2602,3.986],[2606,3.981],[2610,3.999],[2614,3.988],[2619,3.975],[2623,3.966],[2627,3.958],[2631,3.951],[2635,3.944],[2640,3.937],[2644,3.932],[2648,3.927],[2652,3.924],[2656,3.92],[2660,3.918],[2665,3.915],[2669,3.916],[2673,3.916],[2677,3.917],[2681,3.918],[2686,3.92],[2690,3.923],[2657,3.919],[2661,3.916],[2665,3.913],[2669,3.91],[2673,3.908],[2678,3.794],[2682,3.793],[2686,3.792],[2690,3.8],[2694,3.804],[2698,3.808],[2703,3.813],[2707,3.818],[2711,3.822],[2715,3.823],[2719,3.825],[2724,3.525],[2728,3.401],[2732,3.399],[2736,3.513],[2740,3.519],[2744,3.525],[2749,3.535],[2753,3.553],[2757,3.57],[2761,3.587],[2765,3.603],[2770,3.367],[2774,3.131],[2778,3.232],[2782,3.269],[2786,3.306],[2791,3.352],[2795,3.388],[2799,3.424],[2803,3.46],[2807,3.495],[2811,3.528],[2816,3.571],[2820,3.604],[2824,3.637],[2828,3.671],[2832,3.705],[2837,3.747],[2841,3.781],[2845,3.815],[2849,3.849],[2853,3.606],[2857,3.64],[2862,3.43],[2866,3.537],[2870,3.587],[2874,3.638],[2878,3.688],[2883,3.752],[2887,3.802],[2891,3.852],[2895,3.902],[2899,3.952],[2904,4.014],[2908,4.064],[2912,4.114],[2916,4.164],[2920,4.214],[2924,4.263],[2929,4.325],[2933,4.374],[2937,4.424],[2941,4.474],[2945,4.523],[2950,4.585],[2954,4.635],[2958,4.684],[2962,4.734],[2966,4.784],[2971,4.847],[2975,4.897],[2979,4.946],[2983,4.996],[2987,5.045],[2991,5.093],[2996,5.154],[3000,5.203],[3004,5.252],[3008,5.301],[3012,5.349],[3017,5.41],[3021,5.458],[3025,5.507],[3029,5.555],[3033,5.604],[3038,5.665],[3042,5.71],[3046,5.755],[3050,5.802],[3054,5.851],[3058,5.9],[3063,5.963],[3067,6.013],[3071,6.063],[3075,6.113],[3079,6.085],[3084,5.769],[3088,5.877],[3092,5.939],[3096,5.735],[3100,5.545],[3105,5.708],[3109,5.786],[3113,5.864],[3117,5.942],[3121,6.018],[3125,6.096],[3130,6.192],[3134,6.269],[3138,6.346],[3142,6.423],[3146,6.5],[3151,6.595],[3155,6.671],[3159,6.747],[3163,6.823],[3167,6.821],[3172,6.533],[3176,6.609],[3180,6.684],[3184,6.76],[3188,6.835],[3193,6.959],[3197,6.99],[3201,7.022],[3205,7.052],[3209,7.081],[3213,7.102],[3218,7.124],[3222,7.135],[3226,7.144],[3230,7.029],[3234,7.013],[3239,6.45],[3243,6.548],[3247,6.597],[3251,6.652],[3255,6.71],[3260,6.788],[3264,6.855],[3268,6.925],[3272,6.998],[3276,7.073],[3280,7.149],[3285,7.25],[3289,7.331],[3293,7.414],[3297,7.498],[3301,7.582],[3306,7.228],[3310,7.085],[3314,7.181],[3318,7.269],[3322,7.313],[3327,7.375],[3331,7.43],[3335,7.489],[3339,7.554],[3343,7.622],[3347,7.695],[3352,8.009],[3356,8.092],[3360,8.177],[3364,8.265],[3368,8.356],[3373,8.471],[3377,8.56],[3381,8.649],[3385,8.66],[3389,8.252],[3394,8.367],[3398,8.552],[3402,8.666],[3406,8.781],[3410,8.895],[3415,9.037],[3419,9.152],[3423,9.266],[3427,9.38],[3431,9.422],[3435,9.443],[3440,9.428],[3444,9.011],[3448,8.758],[3452,8.806],[3456,8.806],[3461,8.173],[3465,8.261],[3469,8.28],[3473,8.31],[3477,8.271],[3482,7.767],[3486,7.742],[3490,7.569],[3494,7.422],[3498,7.299],[3502,7.199],[3507,7.06],[3511,7.004],[3515,6.964],[3519,6.937],[3523,6.923],[3528,6.843],[3532,6.347],[3536,6.368],[3540,6.397],[3544,6.434],[3549,6.488],[3553,6.536],[3557,7.678],[3561,7.699],[3565,7.672],[3569,7.659],[3574,7.411],[3578,7.218],[3582,7.052],[3586,7.192],[3590,7.07],[3595,6.837],[3599,6.679],[3603,6.543],[3607,6.428],[3611,6.323],[3616,6.223],[3620,6.158],[3624,6.107],[3628,6.069],[3632,6.041],[3637,6.02],[3641,5.991],[3645,5.966],[3649,5.95],[3653,5.943],[3657,5.944],[3662,5.955],[3666,5.971],[3670,5.993],[3674,6.02],[3678,6.0],[3683,5.966],[3687,5.95],[3691,5.923],[3695,5.904],[3699,5.893],[3704,5.891],[3708,5.897],[3712,5.738],[3716,6.868],[3720,8.1],[3725,8.241],[3729,8.339],[3733,8.44],[3737,8.543],[3741,8.644],[3745,8.744],[3750,8.869],[3754,8.968],[3758,9.067],[3762,9.166],[3766,9.264],[3771,9.385],[3775,9.483],[3779,9.126],[3783,8.956],[3787,10.032],[3792,10.594],[3796,10.152],[3800,10.2],[3804,10.259],[3808,10.175],[3813,9.586],[3817,9.92],[3821,9.875],[3825,10.005],[3829,9.976],[3833,9.964],[3838,10.033],[3842,10.055],[3846,10.696],[3850,10.743],[3854,10.799],[3859,11.028],[3863,11.027],[3867,10.502],[3871,10.836],[3875,10.929],[3880,11.051],[3884,11.154],[3888,11.233],[3892,11.233],[3896,11.247],[3901,11.284],[3905,11.265],[3909,11.243],[3913,11.288],[3917,10.716],[3921,11.128],[3926,11.175],[3930,11.517],[3934,11.579],[3938,11.65],[3942,11.73],[3947,11.839],[3951,11.932],[3955,12.03],[3959,12.134],[3963,12.242],[3968,12.305],[3972,11.829],[3976,12.23],[3980,12.348],[3984,12.466],[3988,12.584],[3993,12.73],[3997,12.846],[4001,12.917],[4005,12.869],[4009,12.84],[4014,12.83],[4018,12.844],[4022,12.789],[4026,12.216],[4030,12.648],[4035,12.718],[4039,12.813],[4043,12.889],[4047,12.972],[4051,13.065],[4056,13.201],[4060,13.159],[4064,13.285],[4068,13.414],[4072,13.54],[4077,13.618],[4081,13.187],[4085,13.365],[4089,13.486],[4093,14.294],[4098,14.441],[4102,14.557],[4106,14.674],[4110,14.79],[4114,14.906],[4119,15.051],[4123,15.167],[4127,15.204],[4131,14.789],[4135,14.953],[4139,15.071],[4144,15.219],[4148,15.337],[4152,15.455],[4156,15.574],[4160,15.693],[4165,15.843],[4169,15.961],[4173,16.079],[4177,16.195],[4181,16.311],[4186,16.45],[4190,16.6],[4194,16.732],[4198,16.846],[4202,16.986],[4207,17.174],[4211,17.323],[4215,17.461],[4219,17.572],[4223,17.682],[4228,17.864],[4232,18.008],[4236,18.153],[4240,18.28],[4244,18.386],[4249,18.554],[4253,18.697],[4257,18.84],[4261,18.974],[4265,19.081],[4269,19.215],[4274,19.393],[4278,19.533],[4282,19.595],[4286,19.201]]}</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let S={};try{S=JSON.parse($("snap").textContent)}catch(e){}
+const nev=S.nev??17.3, rank=S.rank??3, cos=S.companies??93;
+const money=v=>"$"+(+v).toFixed(1)+"M";
+
+/* figures */
+$("fNev").textContent=money(nev);
+$("fNevSub").textContent="company value, from $"+(S.start_nev??4.15)+"M";
+$("fRank").textContent=rank+" of "+cos;
+if(S.launches)$("fLaunch").textContent=S.launches+" of "+S.launches;
+if(S.repairs)$("fRepair").textContent=S.repairs;
+$("sNow").textContent=money(nev);
+if(S.tick)$("fNote").textContent=`Snapshot at tick ${S.tick} of ${(S.match_ticks??10080).toLocaleString()}, ${S.at} Pacific, from the controller's ledger. ${S.craft} craft in orbit, average health ${S.health}%. ${S.scrubs?S.scrubs+" weather scrubs waited out, no launch lost.":""}`;
+if(S.at)$("stamp").lastChild.textContent="Receipts to "+S.at;
+if(S.mcp_calls)$("mNote").textContent=`A read-only loop through the Space Race MCP reads standings, contracts and the peer market. It cannot send orders. ${S.mcp_calls} calls logged, ${S.mcp_errors} errors, median ${S.mcp_p50} ms.`;
+if(S.craft)$("kNote").textContent=`Our own program on all ${S.craft} craft, spent stages included. Matches load to power and heat, isolates coolant leaks, dodges conjunctions. Six versions, each with a logged reason.`;
+
+/* fleet dots on the orbit */
+{
+  const n=Math.min(S.craft||98,120),g=$("fleet");let h="";
+  for(let i=0;i<n;i++){const a=(-160+i*(140/n)+(i%3)*0.4)*Math.PI/180,r=372+((i*7)%5-2)*2;
+    h+=`<circle cx="${(300+r*Math.cos(a)).toFixed(1)}" cy="${(640+r*Math.sin(a)).toFixed(1)}" r="${i%9==0?3.2:2}" fill="${i%4==0?"#fff4d6":"#5fd3ff"}"/>`}
+  g.innerHTML=h;
+  let d="";for(let i=0;i<26;i++){const x=30+((i*97)%540),y=110+((i*53)%150);d+=`<rect x="${x}" y="${y}" width="${2+i%3}" height="${1.5+i%2}" transform="rotate(${i*31} ${x} ${y})" opacity="${.35+(i%4)*.15}"/>`}
+  $("debris").innerHTML=d;
+}
+
+/* value chart */
+const H=(S.history&&S.history.length>4)?S.history:[[2500,4.15],[2673,3.92],[2761,3.59],[2887,3.8],[3012,5.35],[3138,6.35],[3264,6.85],[3435,9.44],[3515,6.96],[3641,5.99],[3712,5.74],[3766,9.26],[3892,11.23],[4018,12.84],[4219,17.57]];
+const marks=[[2601,"First orbit"],[2672,"Repair fails"],[2736,"Shipyard repair"],[3171,"Sun-sync trial"],[3439,"Credit line"],[3712,"Storm low"]];
+const svg=$("chart");
+function draw(){
+  const W=svg.clientWidth,Ht=svg.clientHeight; if(!W)return;
+  const pl=W<500?38:52,pr=W<500?14:24,pt=W<500?70:62,pb=34;
+  const t0=H[0][0],t1=H[H.length-1][0],vmax=Math.ceil(Math.max(...H.map(p=>p[1]))/5)*5;
+  const x=t=>pl+(t-t0)/(t1-t0)*(W-pl-pr), y=v=>pt+(1-v/vmax)*(Ht-pt-pb);
+  let o="";
+  for(let v=0;v<=vmax;v+=5)o+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="#24324f"/><text x="${pl-8}" y="${y(v)+4}" text-anchor="end" fill="#a3afc6" font-size="12">$${v}M</text>`;
+  o+=`<rect x="${x(3435)}" y="${pt}" width="${x(3712)-x(3435)}" height="${Ht-pt-pb}" fill="#ff5b4a" opacity=".14"/>`;
+  o+=`<text x="${(x(3435)+x(3712))/2}" y="${Ht-pb-8}" text-anchor="middle" fill="#ff5b4a" font-size="12">debris storm</text>`;
+  const line=H.map((p,i)=>(i?"L":"M")+x(p[0]).toFixed(1)+" "+y(p[1]).toFixed(1)).join("");
+  o+=`<path d="${line} L${x(t1)} ${y(0)} L${x(t0)} ${y(0)}Z" fill="#5fd3ff" opacity=".08"/><path d="${line}" fill="none" stroke="#5fd3ff" stroke-width="2.4" stroke-linejoin="round"/>`;
+  const near=t=>H.reduce((a,p)=>Math.abs(p[0]-t)<Math.abs(a[0]-t)?p:a);
+  const show=W<560?marks.filter((m,i)=>i%2==1||i==0):marks;
+  show.forEach((m,i)=>{const p=near(m[0]),X=x(m[0]),row=i%3,ly=18+row*17,bad=/fails|low|trial/.test(m[1]);
+    o+=`<line x1="${X}" x2="${X}" y1="${ly+4}" y2="${y(p[1])}" stroke="${bad?"#ff5b4a":"#a3afc6"}" stroke-opacity=".5" stroke-dasharray="2 3"/><circle cx="${X}" cy="${y(p[1])}" r="4" fill="${bad?"#ff5b4a":"#eef2f8"}"/><text x="${X}" y="${ly}" text-anchor="${X>W-90?"end":X<pl+50?"start":"middle"}" fill="${bad?"#ff8a7d":"#eef2f8"}" font-size="12.5">${esc(m[1])}</text>`});
+  const L=H[H.length-1];
+  o+=`<circle cx="${x(L[0])}" cy="${y(L[1])}" r="5.5" fill="#fff4d6"/><text x="${x(L[0])-8}" y="${y(L[1])-12}" text-anchor="end" fill="#fff4d6" font-size="14" font-weight="600">${money(L[1])} now</text>`;
+  [t0,Math.round((t0+t1)/2),t1].forEach(t=>o+=`<text x="${x(t)}" y="${Ht-10}" text-anchor="${t==t0?"start":t==t1?"end":"middle"}" fill="#a3afc6" font-size="12">tick ${t}</text>`);
+  svg.setAttribute("viewBox",`0 0 ${W} ${Ht}`);svg.innerHTML=o;
+}
+const ro=new ResizeObserver(draw);ro.observe(svg);
+
+/* journey timeline */
+const C={Human:"var(--sun)",Agent:"var(--earth)",Autonomous:"var(--sky)",World:"var(--fail)",Team:"var(--mute)"};
+const TL=[
+ ["Night before","Mac mini host, offline planner, Azure viewer behind GitHub sign-in","Human"],
+ ["10:47 AM","41-minute recorded brainstorm: the name, survival first, a reason for every decision","Team"],
+ ["11:40 AM","Repository moves into the team organization, project board replaces status in chat","Human"],
+ ["11:44 AM","Read-only recorder with a resumable cursor and five tests","Agent"],
+ ["12:27 PM","Local physics twin: 150 of 150 simulated ascents pass before a paid stand run","Agent"],
+ ["Tick 2601","First orbit, then five keeper revisions in twelve minutes from telemetry","Agent"],
+ ["Tick 2672","Repair fails: no robotic capability in orbit","World"],
+ ["Tick 2687","Server rolls back 40 ticks, lost orders replayed with no duplicate","Autonomous"],
+ ["Tick 2736","Shipyard mission lands, repair to 99%. Fleet shifts to beamed power, 17% saturated against compute's 189%","Agent"],
+ ["1:02 PM","The governor starts flying, repairing and reinvesting on its own","Autonomous"],
+ ["1:13 PM","Sun-synchronous trial loses four craft. The one-flight gate stops expansion there","Autonomous"],
+ ["1:24 PM","$2.5M credit line drawn once, because a flight repaid faster than the interest","Human"],
+ ["1:30 PM","A rival collision fills our orbit with debris. Value falls from $9.4M to $5.7M","World"],
+ ["1:30 to 1:45 PM","Supply flights of avionics and parts, dead stages scrapped, fleet repaired","Agent"],
+ ["1:50 PM","Read-only market recon through the Space Race MCP, every call logged","Agent"],
+ ["1:55 PM","First public broadcast as the Merchants of Light, ascent guidance offered to other teams","Human"],
+ ["Now","Still flying","Autonomous"]];
+$("tl").innerHTML=TL.map(r=>`<li style="--c:${C[r[2]]}"><time>${esc(r[0])}</time><span>${esc(r[1])}</span><span class="chip">${r[2]=="Team"?"Whole team":esc(r[2])}</span></li>`).join("");
+if(S.rank)$("tl").lastElementChild.children[1].textContent=`Rank ${rank} of ${cos}, ${money(nev)}, and still flying`;
+
+/* rehearsal */
+const now=`${money(nev)}, rank ${rank} of ${cos}`;
+const SCRIPTS={
+ video:[
+  [6,"Our first repair in orbit failed. The station had debris damage and nothing up there could fix it.","Terminal: python -m groundseg.replay 2672 2673, red FAIL line","Tick 2672. Repair failed."],
+  [7,"We are New Atlantis. Claude agents run a real company in a simulated space economy, on one Mac mini, with one writer.","Live dashboard, clock and fleet",`New Atlantis. ${cos} companies. One live controller.`],
+  [11,"The agent read that receipt, designed a heavy lifter and a service yard, launched them, and the same repair went through. Ninety-nine percent.","Replay 2673 to 2736, --brief --slow","Tick 2736. Repaired to 99%."],
+  [14,"Then a rival collision filled our orbit with debris. Value fell from 9.4 to 5.7 million. The governor measured the wear, flew parts and avionics, scrapped dead stages and repaired the fleet at our own yard.","This page, Storm chart. Then replay 3526 3741 --brief","Debris storm. $9.4M to $5.7M."],
+  [10,"Every station runs our own onboard code. Every order is logged with its reason before it is sent, and counts only when the receipt comes back. A server rollback cost us nothing.","flight/station_fdir_v6.py beside the decisions panel","Reason, order, receipt. No duplicates."],
+  [7,`Today: ${now}, and still flying.`,"LIVE dashboard: value, rank, fleet. Hold two seconds",`$4.1M to ${money(nev)}. New Atlantis.`]],
+ walk:[
+  [10,"Getting to orbit was the easy part. Keeping a business alive up there is where the intelligence matters.","This page, top. Point at the failed repair","Hook"],
+  [20,"Our first repair failed: no robot in orbit. The agent designed a shipyard mission, flew it, and the same repair reached 99 percent. Here are the receipts.","Replay 2672 2736 --brief","Recovery"],
+  [20,"Then a rival's collision filled our orbit with debris. Deep repairs failed until we learned they need avionics. The controller flew them up and the fleet recovered past its old peak.","Storm chart","Storm"],
+  [25,"A recorder saves every packet with a resumable cursor. The governor is the only writer. Each order is in the ledger before it is sent and done only on its receipt. When the server rolled back, we replayed with no duplicate. A keeper runs on every craft.","How it works section, then the running processes","How it works"],
+  [15,`We turn cash into hardware that also earns: compute and beamed power, mixed by forecast revenue, reinvested above a cash floor. From 4.1 million to ${now}.`,"Live dashboard","Business"]]};
+let mode="video",t=0,run=false,last=0,raf=0;
+const beats=()=>SCRIPTS[mode], total=()=>beats().reduce((a,b)=>a+b[0],0);
+const fmt=s=>Math.floor(s/60)+":"+(s%60).toFixed(1).padStart(4,"0");
+function build(){
+  const B=beats();let s=0;
+  $("bar").innerHTML=B.map(b=>`<i style="--w:${b[0]}"><u></u></i>`).join("");
+  $("beats").innerHTML=B.map((b,i)=>{const h=`<li><button data-i="${i}"><span>${fmt(s).replace(/\.\d$/,"")}</span>${esc(b[3])}</button></li>`;s+=b[0];return h}).join("");
+  $("clkOf").textContent="of "+fmt(total()).replace(/\.\d$/,"");
+  paint();
+}
+function at(){const B=beats();let s=0;for(let i=0;i<B.length;i++){if(t<s+B[i][0])return[i,s];s+=B[i][0]}return[B.length-1,s-B[B.length-1][0]]}
+function paint(){
+  const B=beats(),[i,s]=at(),over=t>total();
+  $("clk").textContent=fmt(t);$("clk").style.color=over?"var(--fail)":"";
+  $("say").textContent=B[i][1];$("scr").textContent=B[i][2];$("cap").textContent=B[i][3];
+  $("nxt").textContent=B[i+1]?B[i+1][1].split(". ")[0]+"…":"End. Hold the last frame.";
+  let acc=0;[...$("bar").children].forEach((el,k)=>{const f=Math.max(0,Math.min(1,(t-acc)/B[k][0]));el.firstChild.style.width=(f*100)+"%";el.classList.toggle("over",over&&k==B.length-1);acc+=B[k][0]});
+  [...$("beats").querySelectorAll("button")].forEach((b,k)=>b.setAttribute("aria-current",k==i));
+}
+function tick(ts){if(!run)return;t+=(ts-last)/1000;last=ts;paint();raf=requestAnimationFrame(tick)}
+function toggle(){run=!run;$("go").textContent=run?"Pause":"Start";if(run){last=performance.now();raf=requestAnimationFrame(tick)}else cancelAnimationFrame(raf)}
+function setMode(m){mode=m;t=0;if(run)toggle();$("tVideo").setAttribute("aria-pressed",m=="video");$("tWalk").setAttribute("aria-pressed",m=="walk");build()}
+$("go").onclick=toggle;
+$("back").onclick=()=>{t=Math.max(0,t-5);paint()};
+$("reset").onclick=()=>{t=0;if(run)toggle();paint()};
+$("tVideo").onclick=()=>setMode("video");$("tWalk").onclick=()=>setMode("walk");
+$("beats").onclick=e=>{const b=e.target.closest("button");if(!b)return;const B=beats();t=B.slice(0,+b.dataset.i).reduce((a,x)=>a+x[0],0)+.01;paint()};
+document.addEventListener("keydown",e=>{if(e.code=="Space"&&!/INPUT|TEXTAREA|BUTTON|SUMMARY/.test(document.activeElement.tagName)){const r=$("rehearse").getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0){e.preventDefault();toggle()}}});
+build();
+
+/* evidence and questions */
+const EV=[
+ ["Running swarm","Recorder, status feed, governor and MCP recon running as separate processes.","pgrep -fl 'groundseg|recorder'","ok","Running"],
+ ["Decision replay","Each order with its reason and the simulator's receipt, from the recorded ledger.","python -m groundseg.replay 2672 2736 --brief --slow","ok","Read-only"],
+ ["Local tests","Recorder reconnects, gaps, epoch changes, writer lock and origin checks. Main adds the advisor and deal desk tests.","python -m pytest -q tests","ok","Passing"],
+ ["Onboard flight code","Ascent guidance, the station keeper and reentry guidance, all flown.","flight/station_fdir_v6.py","ok","Flown"],
+ ["Live dashboard","Value, fleet health, decisions with reasons and matched receipts.","python3 serve_live.py","ok","Local, port 8787"],
+ ["MCP traces","Every recon call through the Space Race MCP with latency and errors.","python -m groundseg.durable report","ok","Logged"],
+ ["Cloud","Azure Static Web Apps viewer and status API behind team sign-in. The controller itself runs on the Mac mini.","deploy/publish_snapshot.py","ok","Viewer only"],
+ ["Durable Swarm","No key arrived during the event, so there are no Swarm or Nenya traces. We do not claim them.","docs/durable-usage.md","warn","Not used"]];
+$("ev").innerHTML=EV.map(e=>`<div class="card"><h3>${esc(e[0])} <span class="${e[3]}" style="font:500 13px Inter,system-ui,sans-serif">· ${esc(e[4])}</span></h3><p>${esc(e[1])}</p><div class="cmd"><code>${esc(e[2])}</code><button data-c="${esc(e[2])}">Copy</button></div></div>`).join("");
+$("ev").onclick=async e=>{const b=e.target.closest("button[data-c]");if(!b)return;try{await navigator.clipboard.writeText(b.dataset.c);b.textContent="Copied"}catch(x){b.textContent="Select it"}setTimeout(()=>b.textContent="Copy",1500)};
+const QA=[
+ ["What was autonomous?","The governor loop chooses flights, cargo, repairs, scrapping, rollback replay and credit repayment. Claude agents designed missions and wrote new rules. Budget, credit, the objective and public messages were human calls."],
+ ["How do you avoid duplicate orders?","A deterministic idempotency key is written to SQLite before sending, and an order is done only when its receipt arrives. One process holds the writer lock. A server rollback was replayed from the ledger with no duplicate."],
+ ["What went wrong?","The sun-synchronous trial lost four craft. About $12.7k went to metered telemetry early on. The first storm repairs failed for lack of avionics. Each one became a rule in the code."],
+ ["Why compute and beamed power?","Score counts healthy off-Earth assets at 1.10 times their value, so hardware that also earns counts twice. When we switched, power was 17% saturated and compute 189%."],
+ ["Where does Durable fit?","We use the MCP endpoint issued with our company registration, read-only, with every call logged. The separate Durable Swarm API needed a key we did not receive in time."]];
+$("qa").innerHTML=QA.map(q=>`<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join("");
+}
+</script>
+</body>
+</html>
