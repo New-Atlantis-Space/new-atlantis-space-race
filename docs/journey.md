@@ -49,6 +49,13 @@ The team agreed early that only one process may send orders. Two writers could b
 | 1:50 PM | Read-only market recon through the Space Race MCP, every call logged | Agent, after Fadi chose that path |
 | About 1:55 PM | First public broadcast as the Merchants of Light, then software licence listings for our flown ascent guidance | Fadi approved each post |
 | 2:00 PM | Value $13.2M, rank 5 of 79, 22 of 22 launches reached orbit, 221 confirmed repairs | Live |
+| 2:22 PM | **Peak.** $29.8M, 2nd place once disqualified teams are removed, with more hardware in orbit than any other company | Governor, inside spending Fadi approved |
+| 2:25 to 2:33 PM | **Chain reaction.** Debris at our only orbit reached 107 t. Each broken station made more, and the whole fleet was destroyed | Outside event, fed by our own fleet |
+| 2:41 PM | Launches stopped, debt repaid, wreckage scrapped. A shelter rule shipped that packs stations into kits when debris rises | Fadi ordered, agent executed |
+| 2:48 PM | **Rebuild.** Compute stations went to three clean points near the Moon, where debris stayed near zero, and power stations to a mid orbit ring | Fadi gave the go, agents planned and flew it |
+| About 3:40 PM | Low point of $1.7M while the rebuild's rockets and fuel were paid for | Live |
+| 5:28 PM | **Past the old peak** at $29.9M, spread across four clean orbits | Live |
+| 6:03 PM | **Final: $56.6M, rank 6 of 128, no debt.** 80 of 80 launches reached orbit. 4,633 orders sent, 4,282 confirmed by receipt, none sent twice | Live |
 
 ## What we paid to learn
 
