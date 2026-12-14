@@ -1,12 +1,12 @@
 # SpaceSim
 
-> Public snapshot of New Atlantis's team repository for the Systems of Intelligence hackathon (Space Race), taken December 12, 2026 from commit e41c500. Credentials, recorded match data and private links are excluded.
+> Public snapshot of New Atlantis's team repository for the Swarm Engineering Hackathon (Space Race), taken December 12, 2026 from commit e41c500. Credentials, recorded match data and private links are excluded.
 >
 > **After the event:** the Azure planner and live view were shut down on December 13. The [project site](https://new-atlantis-space.github.io/new-atlantis-space-race/) tells the story, and the [match replay](https://new-atlantis-space.github.io/new-atlantis-space-race/replay.html) rebuilds the live view from recorded telemetry, cash excluded.
 
 **[New-Atlantis-Space/SpaceSim](https://github.com/New-Atlantis-Space/SpaceSim)** is the team repository. If you cloned before the transfer, [update your existing checkout](docs/team-log.md#updating-an-existing-checkout). You can keep your branches and uncommitted work.
 
-A shared planning workspace for the [Systems of Intelligence hackathon](https://mntnview-hack.durableintel.com/). The organizers run the simulated world. Our goal is to build software that observes it, chooses a useful action, and verifies what happened.
+A shared planning workspace for the [Swarm Engineering Hackathon](https://mntnview-hack.durableintel.com/). The organizers run the simulated world. Our goal is to build software that observes it, chooses a useful action, and verifies what happened.
 
 **New Atlantis is registered.** Our three-person team uses one [Space Race company](https://space-race.durableintel.com/#/console). Three companies share this name. Compare the company ID from the free `get_company_whoami` check with the signed-in live dashboard (private, team sign-in required) before connecting software. Stop on a mismatch. Viewers need no game token. Do not register another company. SpaceSim remains the repository name.
 

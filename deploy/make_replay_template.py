@@ -25,7 +25,7 @@ css = """
 start = src.index("<header>")
 body_end = src.index("<script>")
 markup = src[start:body_end]
-markup = markup.replace('<small>Live mission view</small>', '<small>Match replay · December 12, 2026</small>')
+markup = markup.replace('<small>Live mission view</small>', '<small>Match replay · Swarm Engineering Hackathon · Dec 12, 2026</small>')
 chips_old = markup[markup.index('<div class="chips mono muted">'):markup.index("</header>")]
 markup = markup.replace(chips_old, '''<div class="chips mono muted">
 <span class="chip replay"><i class="dot"></i><b>Replay</b></span>
@@ -34,7 +34,7 @@ markup = markup.replace(chips_old, '''<div class="chips mono muted">
 <span class="chip">Phase <b id="phase">–</b></span>
 </div>
 ''')
-markup = markup.replace('<div id="banner" hidden></div>', '''<p class="note">The private live view from the Space Race hackathon, rebuilt from the recorder's saved telemetry so you can walk through the match. It covers tick 2,028 (12:26 PM Pacific) to the close at tick 10,080 (6:03 PM). Other companies' direct messages are left out. <a href="./">Back to the project</a></p>
+markup = markup.replace('<div id="banner" hidden></div>', '''<p class="note">The private live view from the Swarm Engineering Hackathon (Space Race), rebuilt from the recorder's saved telemetry so you can walk through the match. It covers tick 2,028 (12:26 PM Pacific) to the close at tick 10,080 (6:03 PM). Other companies' direct messages are left out. <a href="./">Back to the project</a></p>
 <div class="player"><div class="prow"><button id="play" type="button">▶ Play</button>
 <select id="speed" aria-label="Playback speed"><option value="5">Slow</option><option value="15" selected>Normal</option><option value="40">Fast</option><option value="100">Very fast</option></select>
 <div class="track"><div id="ticks"></div><input type="range" id="scrub" step="1" aria-label="Match tick"></div></div>

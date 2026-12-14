@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>New Atlantis · A space company run by people and Claude agents</title>
-<meta name="description" content="Three people and a crew of Claude agents ran a space company for one day at the Systems of Intelligence hackathon. We reached 2nd place, lost the fleet to a debris chain reaction, then rebuilt and finished at $56.6M.">
-<meta property="og:title" content="New Atlantis · Systems of Intelligence hackathon">
+<meta name="description" content="Three people and a crew of Claude agents ran a space company for one day at the Swarm Engineering Hackathon. We reached 2nd place, lost the fleet to a debris chain reaction, then rebuilt and finished at $56.6M.">
+<meta property="og:title" content="New Atlantis · Swarm Engineering Hackathon">
 <meta property="og:description" content="80 of 80 launches reached orbit. 2nd place, a debris chain reaction, then a rebuild to $56.6M. Here is how it went.">
 <meta property="og:image" content="https://new-atlantis-space.github.io/new-atlantis-space-race/assets/stage.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="1040">
-<meta property="og:image:alt" content="The New Atlantis team on stage at the Systems of Intelligence hackathon">
+<meta property="og:image:alt" content="The New Atlantis team on stage at the Swarm Engineering Hackathon">
 <meta property="og:url" content="https://new-atlantis-space.github.io/new-atlantis-space-race/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -65,6 +65,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .hero h1{font-size:clamp(52px,6.3vw,92px);letter-spacing:-.04em;margin:18px 0 18px}
 .hero .lede{color:#c9d2e3;font-size:clamp(18px,1.8vw,21px);max-width:600px}
 .hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.fullreplay{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin-top:22px;padding:16px 20px;border:1px solid var(--line2);border-radius:16px;background:rgba(92,200,255,.06);color:inherit;text-decoration:none;transition:border-color .2s}.fullreplay:hover{border-color:#5cc8ff}.fullreplay b{color:#5cc8ff;font-weight:600}.fullreplay span{color:var(--muted);font-size:14.5px}
 .hero-photo{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line2);box-shadow:0 50px 120px -30px rgba(0,0,0,.8),0 0 0 1px rgba(92,200,255,.08),0 30px 100px -40px rgba(92,200,255,.45);transform:perspective(1400px) rotateY(-6deg) rotateX(2deg);transition:transform .6s}
 .hero-photo:hover{transform:none}
 .hero-photo img{width:100%;aspect-ratio:5/4;object-fit:cover;object-position:center 62%}
@@ -273,11 +274,12 @@ footer h2{margin-bottom:24px}
   <div class="wrap">
     <div class="hero-grid">
     <div>
-    <div class="kicker">Systems of Intelligence hackathon · Dec 12, 2026</div>
+    <div class="kicker">Swarm Engineering Hackathon · Dec 12, 2026</div>
     <h1>New Atlantis</h1>
     <p class="lede">Three people and a crew of Claude agents ran a space company for one day. We climbed to 2nd place and lost the whole fleet to a debris chain reaction. Then we rebuilt far from the debris and finished at $56.6M, almost twice our old peak. This is how it went.</p>
     <div class="ctas">
       <a class="btn primary" href="#watch"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Watch the 60-second video</a>
+      <a class="btn" href="replay.html">Replay the match tick by tick</a>
       <a class="btn" href="#ride">Walk through the day</a>
     </div>
     </div>
@@ -358,6 +360,7 @@ footer h2{margin-bottom:24px}
       </div>
     </div>
     <div class="progress" id="prog"></div>
+    <a class="fullreplay rv" id="fullrep" href="replay.html"><b>Open the full replay at this moment →</b><span>Every tick from 12:26 PM to the close: rank, decisions with their reasons, receipts and the health of each station.</span></a>
   </div>
 </section>
 
@@ -525,7 +528,7 @@ footer h2{margin-bottom:24px}
   <div class="wrap">
     <div class="kicker rv">The team</div>
     <h2 class="rv">Three people, many agents, one Mac mini.</h2>
-    <figure class="team-hero rv"><img src="assets/stage-blue.jpg" alt="Fadi, Ben and Domi on stage at the hackathon" loading="lazy"><figcaption>On stage at the Systems of Intelligence hackathon</figcaption></figure>
+    <figure class="team-hero rv"><img src="assets/stage-blue.jpg" alt="Fadi, Ben and Domi on stage at the hackathon" loading="lazy"><figcaption>On stage at the Swarm Engineering Hackathon</figcaption></figure>
     <div class="crew">
       <div class="person rv"><div class="av">F</div><b>Fadi</b><div class="role">Operator</div><p>Ran the live controller on the Mac mini, the dashboards and Azure. Approved every dollar spent.</p></div>
       <div class="person rv"><div class="av">B</div><b>Ben</b><div class="role">Strategy and story</div><p>Set the business goal, "abundance at cost", and led how we told it to other teams and judges.</p></div>
@@ -548,7 +551,7 @@ footer h2{margin-bottom:24px}
       <a class="btn" href="https://github.com/New-Atlantis-Space/new-atlantis-space-race/blob/main/docs/journey.md">The full journey</a>
       <a class="btn" href="https://mntnview-hack.durableintel.com/">About the hackathon</a>
     </div>
-    <div class="fine"><span>New Atlantis · Systems of Intelligence hackathon by Durable Intelligence and Anthropic · December 12, 2026</span><span>Built with Claude Code</span></div>
+    <div class="fine"><span>New Atlantis · Swarm Engineering Hackathon by Durable Intelligence and Anthropic · December 12, 2026</span><span>Built with Claude Code</span></div>
   </div>
 </footer>
 
@@ -628,7 +631,7 @@ function go(i){
   cur_i=(i+CH.length)%CH.length;const c=CH[cur_i];
   $('chn').textContent=(cur_i+1)+' / '+CH.length;$('cht').textContent=c.time;
   const tg=$('chg');tg.textContent=c.tag==='Automatic'?'Automatic recovery':c.tag==='Milestone'?'Milestone':c.tag==='World'?'The world':c.tag==='Human'?'Human call':'Agent';tg.className='tag '+c.tag;
-  $('chh').textContent=c.h;$('chp').textContent=c.p;
+  $('chh').textContent=c.h;$('chp').textContent=c.p;$('fullrep').href='replay.html'+(c.t>=2028?'#t='+c.t:'');
   $('chx').innerHTML=c.x?'<div class="term">'+c.x+'</div>':'';
   const x=X(c.t);clipR.setAttribute('width',cur_i===CH.length-1?W:x);
   cur.setAttribute('x1',x);cur.setAttribute('x2',x);const yv=Y(valAt(c.t));[halo,pt].forEach(e=>{e.setAttribute('cx',x);e.setAttribute('cy',yv)});cur.setAttribute('y1',yv+8);

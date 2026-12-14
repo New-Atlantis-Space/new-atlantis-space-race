@@ -1,6 +1,6 @@
 # The New Atlantis journey
 
-How a three-person team and their Claude agents went from a recorded brainstorm to a 98-craft orbital company in one day at the Systems of Intelligence hackathon, December 12, 2026. Times are Pacific. Facts come from the commit history, the team log, the issues and the controller's recorded ledger. Where something was a human call or an agent's, it says so.
+How a three-person team and their Claude agents went from a recorded brainstorm to a 98-craft orbital company in one day at the Swarm Engineering Hackathon, December 12, 2026. Times are Pacific. Facts come from the commit history, the team log, the issues and the controller's recorded ledger. Where something was a human call or an agent's, it says so.
 
 ## The night before
 
