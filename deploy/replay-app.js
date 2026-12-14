@@ -14,9 +14,18 @@ function le(rows, t, key = r => r[0]) { let lo = 0, hi = rows.length - 1, ans = 
 const at = (rows, t) => { const i = le(rows, t); return i < 0 ? null : rows[i] };
 const wall = t => new Date((D.clock[0] + D.clock[1] * t) * 1000).toLocaleTimeString("en-US", { timeZone: "America/Los_Angeles", hour: "numeric", minute: "2-digit" });
 const phase = t => PHASES.filter(p => p[0] <= t).pop()[1];
-const nevAt = t => { const r = at(D.nev, t); return r ? r[1] : null };
+// Before the first public sample the company held its starting value, so use that.
+const nevAt = t => { const r = at(D.nev, t) || D.nev[0]; return r ? r[1] : null };
 
-let cur = T1, playing = false, timer = null;
+let cur = T1, playing = false, timer = null, pending = null, hashTimer = null;
+
+// Browsers cap history updates (Safari throws after about 100 in 10 seconds, Chrome
+// silently drops them), so the address bar follows the tick only after the scrubber
+// settles, and a failure there can never stop the page from drawing.
+function saveHash() { clearTimeout(hashTimer); hashTimer = setTimeout(() => {
+  try { history.replaceState(null, "", "#t=" + cur) } catch (e) {} }, 400) }
+// Coalesce bursts of scrubber input into one draw per animation frame.
+function seek(t) { if (pending === null) requestAnimationFrame(() => { const v = pending; pending = null; show(v) }); pending = t }
 
 function show(t, push = true) {
   cur = Math.max(T0, Math.min(T1, Math.round(t)));
@@ -26,7 +35,7 @@ function show(t, push = true) {
   $("clock").textContent = wall(cur) + " PT";
   $("phase").textContent = phase(cur);
   $("now").innerHTML = `<b>Tick ${cur.toLocaleString("en-US")}</b> · ${esc(wall(cur))} Pacific · ${esc(phase(cur))}`;
-  if (push) history.replaceState(null, "", "#t=" + cur);
+  if (push && !playing) saveHash();
 
   // KPIs
   const startNev = nevAt(T0);
@@ -49,7 +58,7 @@ function show(t, push = true) {
     svg.insertAdjacentHTML("beforeend", `<line x1="${x}" x2="${x}" y1="${G.t}" y2="${G.H - G.b}" stroke="#fbb315" stroke-width="1.5"/>`);
     MOMENTS.forEach(([mt]) => { const mx = cs.x(mt).toFixed(1); svg.insertAdjacentHTML("afterbegin", `<line x1="${mx}" x2="${mx}" y1="${G.t}" y2="${G.H - G.b}" stroke="#3a465a" stroke-dasharray="2 4"/>`) });
     const hit = svg.querySelector("#hit"); svg.appendChild(hit);
-    hit.onclick = ev => { const r = svg.getBoundingClientRect(), sx = (ev.clientX - r.left) / r.width * G.W; show(T0 + (sx - G.l) / (G.W - G.l - G.r) * (T1 - T0)) } }
+    hit.onclick = ev => { const r = svg.getBoundingClientRect(), sx = (ev.clientX - r.left) / r.width * G.W; setPlay(false); show(T0 + (sx - G.l) / (G.W - G.l - G.r) * (T1 - T0)) } }
 
   // Fleet, grouped by node
   const by = {}; fleet.forEach(a => (by[a[1]] = by[a[1]] || []).push(a));
@@ -83,18 +92,22 @@ function show(t, push = true) {
   $("leaderboard").innerHTML = lb || `<div class="empty">The rank was first sampled at tick ${D.ranks.length ? D.ranks[0][0].toLocaleString("en-US") : "–"}.</div>`;
 }
 
-function setPlay(on) { playing = on; $("play").textContent = on ? "❚❚ Pause" : "▶ Play"; clearInterval(timer);
-  if (on) { if (cur >= T1) show(T0); timer = setInterval(() => { if (cur >= T1) return setPlay(false); show(cur + +$("speed").value) }, 120) } }
+function setPlay(on) { playing = on; $("play").textContent = on ? "❚❚ Pause" : "▶ Play"; clearInterval(timer); timer = null;
+  if (on) { if (cur >= T1) show(T0); timer = setInterval(() => { if (cur >= T1) return setPlay(false); show(cur + +$("speed").value) }, 120) }
+  else saveHash() }
 
 $("scrub").min = T0; $("scrub").max = T1;
-$("scrub").addEventListener("input", e => show(+e.target.value));
+$("scrub").addEventListener("input", e => { if (playing) setPlay(false); seek(+e.target.value) });
+$("scrub").addEventListener("change", e => seek(+e.target.value));
+$("scrub").addEventListener("pointerdown", () => { if (playing) setPlay(false) });
 $("play").addEventListener("click", () => setPlay(!playing));
 $("marks").innerHTML = MOMENTS.map(([t, n]) => `<button data-t="${t}">${esc(n)}<small>${esc(wall(t))}</small></button>`).join("");
 $("marks").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { setPlay(false); show(+b.dataset.t) } });
 $("ticks").innerHTML = MOMENTS.map(([t]) => `<i style="left:${(t - T0) / (T1 - T0) * 100}%"></i>`).join("");
 document.addEventListener("keydown", e => { if (e.target.tagName === "SELECT") return;
   if (e.key === " ") { e.preventDefault(); setPlay(!playing) }
-  else if (e.key === "ArrowRight" && e.target.id !== "scrub") show(cur + (e.shiftKey ? 150 : 15));
-  else if (e.key === "ArrowLeft" && e.target.id !== "scrub") show(cur - (e.shiftKey ? 150 : 15)) });
+  else if (e.key === "ArrowRight" && e.target.id !== "scrub") { setPlay(false); show(cur + (e.shiftKey ? 150 : 15)) }
+  else if (e.key === "ArrowLeft" && e.target.id !== "scrub") { setPlay(false); show(cur - (e.shiftKey ? 150 : 15)) } });
+window.addEventListener("hashchange", () => { const m = /t=(\d+)/.exec(location.hash); if (m && +m[1] !== cur) { setPlay(false); show(+m[1], false) } });
 const h = /t=(\d+)/.exec(location.hash);
 show(h ? +h[1] : T1, false);
