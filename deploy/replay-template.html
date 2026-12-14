@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>New Atlantis · Match replay</title>
+<style>
+:root{--page:#0b0f17;--card:#141a26;--card2:#1a2231;--line:#263042;--grid:#222b3b;--axis:#3a465a;--ink:#eef2f7;--muted:#9aa7b8;
+--cash:#338ced;--nev:#00a888;--good:#0aac23;--goodtx:#53c556;--warn:#fbb315;--serious:#f18a59;--crit:#dc3c3d;--crittx:#f07f80;--us:#00a888;--them:#3a465a}
+*{box-sizing:border-box}html{color-scheme:dark}
+body{margin:0;background:var(--page);color:var(--ink);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{width:min(1280px,95%);margin:auto;padding:0 0 32px}
+h1,h2,p{margin:0}.mono{font:600 11px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.9px;text-transform:uppercase}
+.muted{color:var(--muted)}.num{font-variant-numeric:tabular-nums}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:18px 0 14px}
+.logo{display:flex;align-items:center;gap:11px;font-size:20px;font-weight:740;letter-spacing:-.5px}
+.logo small{font-size:13px;font-weight:450;letter-spacing:0;color:var(--muted);border-left:1px solid var(--line);padding-left:11px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:5px 10px;border-radius:8px;background:var(--card);border:1px solid var(--line);white-space:nowrap}
+.chip b{color:var(--ink);font-weight:700}.dot{width:8px;height:8px;border-radius:50%;background:var(--muted);flex:none}
+.live .dot{background:var(--good);box-shadow:0 0 0 0 #0aac2399;animation:pulse 1.8s infinite}.replay .dot{background:var(--cash)}.sample .dot{background:var(--warn)}.stale .dot{background:var(--crit);animation:none}
+@keyframes pulse{70%{box-shadow:0 0 0 8px #0aac2300}100%{box-shadow:0 0 0 0 #0aac2300}}
+#banner{margin:0 0 14px;padding:10px 14px;border-radius:10px;background:#2b2410;border:1px solid #5d4a12;color:#f6d98a;font-size:13px}
+#banner label{color:#fff;text-decoration:underline;cursor:pointer}#banner input{display:none}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;min-width:0}
+.kpi .v{font-size:30px;font-weight:720;letter-spacing:-1px;margin:6px 0 2px;line-height:1.1}
+.kpi .s{font-size:12.5px;color:var(--muted)}.up{color:var(--goodtx)}.down{color:var(--crittx)}
+.meter{position:relative;height:8px;border-radius:5px;background:var(--grid);margin:12px 0 6px;overflow:hidden}
+.meter i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:var(--cash)}
+.meter.ok i{background:var(--good)}.meter.warn i{background:var(--warn)}.meter.crit i{background:var(--crit)}
+.grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:14px;margin-top:14px;align-items:start}
+.grid>div{display:grid;gap:14px;min-width:0}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:12px}h2{font-size:15px;font-weight:680;letter-spacing:-.2px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.legend span:not([hidden]){display:inline-flex;align-items:center;gap:6px}
+.legend i{width:14px;height:3px;border-radius:2px;display:inline-block}.legend i.dash{background:repeating-linear-gradient(90deg,var(--warn) 0 5px,transparent 5px 8px)}
+#chartwrap{position:relative}#chart{display:block;width:100%;height:auto}
+#tip{position:absolute;pointer-events:none;background:#0b0f17f2;border:1px solid var(--axis);border-radius:8px;padding:8px 10px;font-size:12px;white-space:nowrap;z-index:2}
+#tip b{display:block;margin-bottom:3px}#tip span{display:flex;align-items:center;gap:6px}#tip i{width:8px;height:8px;border-radius:2px;display:inline-block}
+.fleet{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.ship{background:var(--card2);border:1px solid var(--line);border-radius:11px;padding:12px}
+.ship .t{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.ship strong{font-size:14px}
+.ship p{font-size:12.5px;color:var(--muted);margin-top:4px}
+.pill{display:inline-flex;align-items:center;gap:5px;font:600 10.5px/1 ui-monospace,Menlo,monospace;letter-spacing:.6px;text-transform:uppercase;padding:4px 7px;border-radius:6px;border:1px solid var(--line);color:var(--ink);white-space:nowrap}
+.pill.ok{border-color:#1c5a27;background:#0f2a15;color:var(--goodtx)}.pill.warn{border-color:#6a5113;background:#2b2410;color:var(--warn)}
+.pill.bad{border-color:#6a2526;background:#2c1213;color:var(--crittx)}.pill.info{border-color:#1f4a7c;background:#0f2238;color:#84b9f3}
+table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;font:600 10.5px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);padding:0 8px 8px 0}
+td{padding:8px 8px 8px 0;border-top:1px solid var(--line);vertical-align:top}td.r,th.r{text-align:right;padding-right:14px}
+td small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.scroll{max-height:340px;overflow:auto}.wide{overflow-x:auto}
+.decision{position:relative;padding:0 0 14px 20px;border-left:2px solid var(--line);margin-left:5px}
+.decision:last-child{padding-bottom:0}.decision:before{content:"";position:absolute;left:-6px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--nev);border:2px solid var(--card)}
+.decision strong{display:block;font-size:14px}.decision p{font-size:13px;color:#cdd6e2;margin-top:3px}.decision .mono{color:var(--muted);margin-bottom:2px;display:block}
+.ev{display:grid;grid-template-columns:54px 1fr;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:13px}.ev:first-child{border-top:0}
+.ev .mono{color:var(--muted);padding-top:2px}.ev small{color:var(--muted);display:block}
+.lb{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;align-items:center;padding:5px 0;font-size:13px}
+.lb .bar{height:8px;border-radius:0 4px 4px 0;background:var(--them);margin-top:4px;min-width:2px}.lb.us .bar{background:var(--us)}.lb.us .n{font-weight:700}
+.lb .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.empty{color:var(--muted);font-size:13px;padding:6px 0}
+footer{margin-top:18px;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:980px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:1fr}}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.mini div{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:9px 10px;min-width:0}
+.mini b{display:block;font-size:18px;font-weight:700;letter-spacing:-.4px;margin-top:2px}.mini small{display:block;color:var(--muted);font-size:11.5px}
+.sub{margin:12px 0 6px;color:var(--muted)}
+@media(max-width:560px){.kpis{grid-template-columns:1fr}.kpi .v{font-size:26px}.logo small{display:none}.card{padding:14px}}
+@media(prefers-reduced-motion:reduce){.live .dot{animation:none}}
+
+.fleet{grid-template-columns:1fr}
+.dots{display:flex;flex-wrap:wrap;gap:3px;margin-top:8px}.dots i{width:11px;height:11px;border-radius:3px;display:block}
+.player{position:sticky;top:0;z-index:5;background:#0b0f17ee;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin:0 0 14px;padding:10px 0 12px}
+.prow{display:flex;align-items:center;gap:12px}
+#play{font:600 13px/1 -apple-system,BlinkMacSystemFont,sans-serif;background:var(--nev);color:#04140f;border:0;border-radius:8px;padding:9px 14px;cursor:pointer;min-width:92px}
+#speed{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 8px;font:inherit}
+.track{position:relative;flex:1;min-width:0}#scrub{width:100%;accent-color:#fbb315;margin:0;display:block}
+#ticks{position:absolute;left:0;right:0;top:-5px;height:4px;pointer-events:none}#ticks i{position:absolute;width:2px;height:6px;background:#9aa7b8;border-radius:1px;transform:translateX(-1px)}
+#now{margin-top:8px;font-size:13px;color:var(--muted)}#now b{color:var(--ink)}
+#marks{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+#marks button{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:5px 9px;font:12px/1.2 -apple-system,BlinkMacSystemFont,sans-serif;cursor:pointer;text-align:left}
+#marks button:hover{border-color:#fbb315}#marks small{display:block;color:var(--muted);font-size:10.5px}
+.note{font-size:13px;color:var(--muted);margin:-4px 0 14px}.note a{color:#84b9f3}
+#hit{cursor:pointer}
+@media(max-width:560px){.prow{flex-wrap:wrap}.track{flex-basis:100%;order:3}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="logo"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="#16324c"/><ellipse cx="16" cy="16" rx="17" ry="6" transform="rotate(-37 16 16)" fill="none" stroke="#18ad8b" stroke-width="2.2"/><circle cx="22" cy="8" r="2.6" fill="#8cf1ce"/></svg><span id="company">New Atlantis</span> <small>Match replay · December 12, 2026</small></div>
+<div class="chips mono muted">
+<span class="chip replay"><i class="dot"></i><b>Replay</b></span>
+<span class="chip">Tick <b id="tick" class="num">–</b></span>
+<span class="chip">Clock <b id="clock" class="num">–</b></span>
+<span class="chip">Phase <b id="phase">–</b></span>
+</div>
+</header>
+<p class="note">The private live view from the Space Race hackathon, rebuilt from the recorder's saved telemetry so you can walk through the match. It covers tick 2,028 (12:26 PM Pacific) to the close at tick 10,080 (6:03 PM). Other companies' direct messages are left out. <a href="./">Back to the project</a></p>
+<div class="player"><div class="prow"><button id="play" type="button">▶ Play</button>
+<select id="speed" aria-label="Playback speed"><option value="5">Slow</option><option value="15" selected>Normal</option><option value="40">Fast</option><option value="100">Very fast</option></select>
+<div class="track"><div id="ticks"></div><input type="range" id="scrub" step="1" aria-label="Match tick"></div></div>
+<div id="now"></div><div id="marks"></div></div>
+
+<section class="kpis" id="kpis"></section>
+
+<section class="grid">
+<div>
+  <div class="card">
+    <div class="head"><h2>Cash and net value</h2><div class="legend"><span><i style="background:var(--cash)"></i>Cash</span><span><i style="background:var(--nev)"></i>Net value</span><span><i style="background:#fbb315"></i>Now</span></div></div>
+    <div id="chartwrap"><svg id="chart" viewBox="0 0 760 260" role="img" aria-label="Cash and net value over time"></svg><div id="tip" hidden></div></div>
+  </div>
+  <div class="card"><div class="head"><h2>Strategy decisions</h2><span class="muted" style="font-size:12px">Newest first, with the written reason</span></div><div id="decisions" class="scroll"></div></div>
+  <div class="card"><div class="head"><h2>Actions and receipts</h2><span class="muted" style="font-size:12px" id="actsum"></span></div><div class="scroll wide"><table><thead><tr><th>Tick</th><th>Action</th><th class="r">Cost</th><th>Status</th><th>Receipt</th></tr></thead><tbody id="actions"></tbody></table></div></div>
+</div>
+<div>
+  <div class="card"><div class="head"><h2>Fleet</h2><span class="muted" style="font-size:12px" id="fleetsum"></span></div><div class="fleet" id="fleet"></div></div>
+  <div class="card"><div class="head"><h2>Leaderboard</h2><span class="muted" style="font-size:12px">Public board</span></div><div id="leaderboard"></div></div>
+  <div class="card"><div class="head"><h2>Recent events</h2></div><div id="events" class="scroll"></div></div>
+</div>
+</section>
+<footer><span>New Atlantis · rank 6 of 128 at the close</span><span>Static replay. Built from recorded telemetry, holds no credentials and sends nothing.</span></footer>
+</main>
+
+<script type="application/json" id="sample">{"schema":1,"mode":"sample","updated_at":"2026-12-12T20:40:00Z","deadline_at":"2026-12-12T23:00:00Z","tick":1356,"company":{"id":"co-example","name":"New Atlantis","home_spaceport":"Example Spaceport"},"controller":{"state":"running","stream_epoch":1,"last_seq":4410,"gaps":0},"finance":{"cash_usd":46193940,"debt_usd":0,"credit_limit_usd":20000000,"cash_floor_usd":15000000,"net_value_usd":62904000,"history":[{"tick":1200,"cash_usd":50000000,"net_value_usd":50000000,"debt_usd":0},{"tick":1204,"cash_usd":50000000,"net_value_usd":50000000,"debt_usd":0},{"tick":1208,"cash_usd":50000000,"net_value_usd":50000000,"debt_usd":0},{"tick":1212,"cash_usd":50000000,"net_value_usd":50000000,"debt_usd":0},{"tick":1216,"cash_usd":50000000,"net_value_usd":50000000,"debt_usd":0},{"tick":1220,"cash_usd":50000000,"net_value_usd":50000000,"debt_usd":0},{"tick":1224,"cash_usd":40500000,"net_value_usd":48800000,"debt_usd":0},{"tick":1228,"cash_usd":40500000,"net_value_usd":48800000,"debt_usd":0},{"tick":1232,"cash_usd":40500000,"net_value_usd":48800000,"debt_usd":0},{"tick":1236,"cash_usd":40500000,"net_value_usd":48800000,"debt_usd":0},{"tick":1240,"cash_usd":40500000,"net_value_usd":48800000,"debt_usd":0},{"tick":1244,"cash_usd":40500000,"net_value_usd":48800000,"debt_usd":0},{"tick":1248,"cash_usd":40500000,"net_value_usd":48800000,"debt_usd":0},{"tick":1252,"cash_usd":40500000,"net_value_usd":48800000,"debt_usd":0},{"tick":1256,"cash_usd":34500000,"net_value_usd":48300000,"debt_usd":0},{"tick":1260,"cash_usd":34500000,"net_value_usd":48300000,"debt_usd":0},{"tick":1264,"cash_usd":34500000,"net_value_usd":48300000,"debt_usd":0},{"tick":1268,"cash_usd":34500000,"net_value_usd":48300000,"debt_usd":0},{"tick":1272,"cash_usd":38500000,"net_value_usd":48276000,"debt_usd":4024000},{"tick":1276,"cash_usd":38500000,"net_value_usd":48252000,"debt_usd":4048000},{"tick":1280,"cash_usd":38500000,"net_value_usd":48228000,"debt_usd":4072000},{"tick":1284,"cash_usd":39195299,"net_value_usd":48984000,"debt_usd":4096000},{"tick":1288,"cash_usd":39814503,"net_value_usd":49740000,"debt_usd":4120000},{"tick":1292,"cash_usd":40358344,"net_value_usd":50496000,"debt_usd":4144000},{"tick":1296,"cash_usd":40896842,"net_value_usd":51252000,"debt_usd":4168000},{"tick":1300,"cash_usd":41504931,"net_value_usd":52008000,"debt_usd":4192000},{"tick":1304,"cash_usd":42193561,"net_value_usd":52764000,"debt_usd":4216000},{"tick":1308,"cash_usd":38799634,"net_value_usd":53544000,"debt_usd":0},{"tick":1312,"cash_usd":39444015,"net_value_usd":54324000,"debt_usd":0},{"tick":1316,"cash_usd":40004288,"net_value_usd":55104000,"debt_usd":0},{"tick":1320,"cash_usd":40535366,"net_value_usd":55884000,"debt_usd":0},{"tick":1324,"cash_usd":41119003,"net_value_usd":56664000,"debt_usd":0},{"tick":1328,"cash_usd":41788631,"net_value_usd":57444000,"debt_usd":0},{"tick":1332,"cash_usd":42498623,"net_value_usd":58224000,"debt_usd":0},{"tick":1336,"cash_usd":43166240,"net_value_usd":59004000,"debt_usd":0},{"tick":1340,"cash_usd":43747704,"net_value_usd":59784000,"debt_usd":0},{"tick":1344,"cash_usd":44278444,"net_value_usd":60564000,"debt_usd":0},{"tick":1348,"cash_usd":44840526,"net_value_usd":61344000,"debt_usd":0},{"tick":1352,"cash_usd":45487199,"net_value_usd":62124000,"debt_usd":0},{"tick":1356,"cash_usd":46193940,"net_value_usd":62904000,"debt_usd":0}]},"vehicles":[{"id":"veh-1","name":"Bensalem I","kind":"Launch vehicle","status":"In orbit","location":"Low Earth orbit","detail":"Relay payload deployed and earning"},{"id":"veh-2","name":"Salomon's House","kind":"Comms relay","status":"Operating","location":"Low Earth orbit","detail":"Leasing bandwidth to two companies"},{"id":"veh-3","name":"Bensalem II","kind":"Launch vehicle","status":"Building","location":"Home spaceport","detail":"Ready in about 30 ticks","progress":0.62},{"id":"veh-4","name":"Lantern","kind":"Survey probe","status":"In transit","location":"Earth to Moon","detail":"Arrives tick 1410","progress":0.35}],"decisions":[{"tick":1224,"title":"Buy one launch vehicle and a relay payload","reason":"A relay earns from other companies' traffic every tick, so it pays back without depending on a mineral find. Cash stays far above the floor after the purchase.","confidence":"high","action_ids":["act-001","act-002"]},{"tick":1272,"title":"Take a small, short credit line","reason":"The second vehicle's deposit was due before relay income arrived. Borrowing 4M for about 36 ticks costs less than delaying the build, and repayment is scheduled as soon as cash clears the floor by 10M.","confidence":"medium","action_ids":["act-004"]},{"tick":1308,"title":"Repay all debt early","reason":"Relay income is steady and interest compounds every tick. Debt is subtracted from net value, so clearing it lifts our rank immediately.","confidence":"high","action_ids":["act-006"]},{"tick":1340,"title":"Offer survey data under licence instead of mining ourselves","reason":"Three companies asked about lunar deposits on the public channel. Selling what Lantern learns matches the New Atlantis idea that knowledge is the currency, and needs no further capital.","confidence":"medium","action_ids":["act-007"]}],"actions":[{"id":"act-001","tick_sent":1224,"type":"buy_vehicle","summary":"Order launch vehicle Bensalem I","cost_usd":8000000,"status":"confirmed","receipt":{"tick":1225,"ok":true,"summary":"Vehicle created"}},{"id":"act-002","tick_sent":1224,"type":"buy_module","summary":"Comms relay payload","cost_usd":1500000,"status":"confirmed","receipt":{"tick":1225,"ok":true,"summary":"Module created"}},{"id":"act-003","tick_sent":1256,"type":"buy_vehicle","summary":"Deposit on Bensalem II","cost_usd":6000000,"status":"confirmed","receipt":{"tick":1257,"ok":true,"summary":"Build started"}},{"id":"act-004","tick_sent":1272,"type":"draw_credit","summary":"Draw 4M venture credit","cost_usd":80000,"status":"confirmed","receipt":{"tick":1273,"ok":true,"summary":"Credit drawn"}},{"id":"act-005","tick_sent":1290,"type":"launch","summary":"Launch Lantern survey probe","cost_usd":900000,"status":"failed","receipt":{"tick":1291,"ok":false,"summary":"Rejected: launch window closed"}},{"id":"act-006","tick_sent":1308,"type":"repay_credit","summary":"Repay all venture credit","cost_usd":4100000,"status":"confirmed","receipt":{"tick":1309,"ok":true,"summary":"Debt cleared"}},{"id":"act-007","tick_sent":1340,"type":"post_offer","summary":"Offer lunar survey licence to three companies","cost_usd":0,"status":"confirmed","receipt":{"tick":1341,"ok":true,"summary":"Offer posted"}},{"id":"act-008","tick_sent":1356,"type":"sell_order","summary":"Sell 200 units of relay bandwidth","cost_usd":0,"status":"queued","receipt":null}],"events":[{"tick":1356,"kind":"order_fill","summary":"Bandwidth lease renewed by Example Orbital"},{"tick":1353,"kind":"telemetry_pulse","summary":"Lantern is 35% of the way to the Moon"},{"tick":1347,"kind":"dm_received","summary":"Example Mining asked for a quote on survey data"},{"tick":1341,"kind":"action_receipt","summary":"Offer posted"},{"tick":1309,"kind":"action_receipt","summary":"Debt cleared"},{"tick":1291,"kind":"action_receipt","summary":"Launch rejected: window closed"},{"tick":1284,"kind":"event","summary":"Solar storm warning for low Earth orbit"}],"leaderboard":[{"rank":1,"name":"Example Orbital","net_value_usd":72304000},{"rank":2,"name":"Example Mining","net_value_usd":66004000},{"rank":3,"name":"New Atlantis","net_value_usd":62904000,"is_us":true},{"rank":4,"name":"Example Launch Co","net_value_usd":57704000},{"rank":5,"name":"Example Power","net_value_usd":51104000},{"rank":6,"name":"Example Tourism","net_value_usd":41904000}],"market":[{"commodity":"Relay bandwidth","unit":"unit","price_usd":4200,"change_pct":6.3,"history":[3950.0,4050.96,3975.06,3944.73,4079.53,4126.19,4030.45,4059.53,4198.86,4184.95,4100.28,4187.08]},{"commodity":"Propellant","unit":"tonne","price_usd":118000,"change_pct":-2.1,"history":[120500.0,122659.87,119424.06,117578.65,120770.63,121274.13,117433.03,117399.97,120730.22,119385.74,115882.58,117610.41]},{"commodity":"Water ice","unit":"tonne","price_usd":64000,"change_pct":11.8,"history":[57200.0,58948.06,58134.86,57981.67,60219.67,61181.47,60080.94,60788.05,63091.68,63176.27,62236.16,63779.15]},{"commodity":"Platinum group","unit":"kg","price_usd":31500,"change_pct":-0.4,"history":[31600.0,32215.24,31415.52,30980.41,31866.32,32047.19,31088.73,31128.9,32051.06,31747.32,30877.49,31379.43]}]}</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num = v => (typeof v === "number" && isFinite(v)) ? v : null;
+const arr = v => Array.isArray(v) ? v : [];
+function money(v){v=num(v);if(v===null)return "–";const a=Math.abs(v),s=v<0?"−":"";
+  if(a>=1e9)return s+"$"+(a/1e9).toFixed(2)+"B";if(a>=1e6)return s+"$"+(a/1e6).toFixed(2)+"M";if(a>=1e4)return s+"$"+(a/1e3).toFixed(1)+"K";return s+"$"+Math.round(a).toLocaleString("en-US")}
+function pct(v){v=num(v);return v===null?"–":(v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(1)+"%"}
+const tone = s => {s=String(s||"").toLowerCase();
+  if(/fail|lost|destroy|error|abort|reject|critical|dead/.test(s))return "bad";
+  if(/queue|pending|wait|build|transit|burn|launch|fuel|paused|warn|dedup/.test(s))return "warn";
+  if(/confirm|ok|ready|nominal|running|active|orbit|landed|docked|operat|earning|success/.test(s))return "ok";return "info"};
+const pill = s => `<span class="pill ${tone(s)}">${esc(s||"unknown")}</span>`;
+
+function spark(h){h=h.map(num).filter(v=>v!==null);if(h.length<2)return "";const lo=Math.min(...h),hi=Math.max(...h),W=70,H=20;
+  const p=h.map((v,i)=>`${(i/(h.length-1)*W).toFixed(1)},${(H-2-(hi===lo?.5:(v-lo)/(hi-lo))*(H-4)).toFixed(1)}`).join(" ");
+  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true"><polyline points="${p}" fill="none" stroke="#9aa7b8" stroke-width="1.5" stroke-linejoin="round"/></svg>`}
+
+const G={l:58,r:84,t:12,b:26,W:760,H:260}; let cs=null;
+function chart(hist,floor){
+  const svg=$("chart"); hist=hist.filter(h=>num(h.tick)!==null);
+  if(hist.length<2){svg.innerHTML=`<text x="380" y="130" fill="#9aa7b8" font-size="13" text-anchor="middle">Waiting for at least two snapshots</text>`;cs=null;return}
+  const vals=[]; hist.forEach(h=>{[h.cash_usd,h.net_value_usd].forEach(v=>num(v)!==null&&vals.push(v))}); if(floor!==null)vals.push(floor);
+  let lo=Math.min(...vals),hi=Math.max(...vals); const pad=Math.max((hi-lo)*.12,Math.abs(hi)*.01,1); hi+=pad; lo-=pad;
+  const t0=hist[0].tick,t1=hist[hist.length-1].tick, x=t=>G.l+(t-t0)/(t1-t0||1)*(G.W-G.l-G.r), y=v=>G.t+(hi-v)/(hi-lo)*(G.H-G.t-G.b);
+  let s=""; for(let i=0;i<=4;i++){const v=lo+(hi-lo)*i/4,yy=y(v).toFixed(1);s+=`<line x1="${G.l}" x2="${G.W-G.r}" y1="${yy}" y2="${yy}" stroke="#222b3b"/><text x="${G.l-8}" y="${+yy+4}" fill="#9aa7b8" font-size="11" text-anchor="end">${esc(money(v))}</text>`}
+  [t0,Math.round((t0+t1)/2),t1].forEach((t,i)=>s+=`<text x="${x(t).toFixed(1)}" y="${G.H-7}" fill="#9aa7b8" font-size="11" text-anchor="${["start","middle","end"][i]}">tick ${t}</text>`);
+  const ends=[]; const line=(k,col,name)=>{const pts=hist.filter(h=>num(h[k])!==null);if(pts.length<2)return;
+    s+=`<polyline points="${pts.map(h=>x(h.tick).toFixed(1)+","+y(h[k]).toFixed(1)).join(" ")}" fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+    const e=pts[pts.length-1];s+=`<circle cx="${x(e.tick).toFixed(1)}" cy="${y(e[k]).toFixed(1)}" r="4" fill="${col}" stroke="#141a26" stroke-width="2"/>`;ends.push({y:y(e[k]),name})};
+  if(floor!==null){const fy=y(floor).toFixed(1);s+=`<line x1="${G.l}" x2="${G.W-G.r}" y1="${fy}" y2="${fy}" stroke="#fbb315" stroke-width="1.5" stroke-dasharray="5 4"/>`;ends.push({y:+fy,name:"Floor"})}
+  line("net_value_usd","#00a888","Net value"); line("cash_usd","#338ced","Cash");
+  ends.sort((a,b)=>a.y-b.y); for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<14)ends[i].y=ends[i-1].y+14;
+  ends.forEach(e=>s+=`<text x="${G.W-G.r+10}" y="${(e.y+4).toFixed(1)}" fill="#eef2f7" font-size="12">${esc(e.name)}</text>`);
+  s+=`<line id="xh" y1="${G.t}" y2="${G.H-G.b}" stroke="#9aa7b8" stroke-width="1" visibility="hidden"/><rect id="hit" x="${G.l}" y="${G.t}" width="${G.W-G.l-G.r}" height="${G.H-G.t-G.b}" fill="transparent"/>`;
+  svg.innerHTML=s; cs={hist,x,floor};
+  const hit=svg.querySelector("#hit"); hit.addEventListener("mousemove",hover); hit.addEventListener("mouseleave",()=>{$("tip").hidden=true;svg.querySelector("#xh").setAttribute("visibility","hidden")});
+}
+function hover(ev){if(!cs)return;const svg=$("chart"),r=svg.getBoundingClientRect(),sx=(ev.clientX-r.left)/r.width*G.W;
+  let best=cs.hist[0];cs.hist.forEach(h=>{if(Math.abs(cs.x(h.tick)-sx)<Math.abs(cs.x(best.tick)-sx))best=h});
+  const px=cs.x(best.tick),xh=svg.querySelector("#xh");xh.setAttribute("x1",px);xh.setAttribute("x2",px);xh.setAttribute("visibility","visible");
+  const tip=$("tip");tip.innerHTML=`<b>Tick ${esc(best.tick)}</b><span><i style="background:#338ced"></i>Cash ${esc(money(best.cash_usd))}</span><span><i style="background:#00a888"></i>Net value ${esc(money(best.net_value_usd))}</span>${num(best.debt_usd)?`<span><i style="background:#f18a59"></i>Debt ${esc(money(best.debt_usd))}</span>`:""}${cs.floor!==null?`<span><i style="background:#fbb315"></i>Floor ${esc(money(cs.floor))}</span>`:""}`;
+  tip.hidden=false;const left=px/G.W*r.width;tip.style.left=(left>r.width*.6?left-tip.offsetWidth-12:left+12)+"px";tip.style.top="14px"}
+
+
+const D = /*DATA*/null;
+if (D.public) { document.querySelector(".legend span").hidden = true; document.querySelector("#chartwrap").previousElementSibling.querySelector("h2").textContent = "Net value" }
+const P = D.pulses, T0 = P[0][0], T1 = P[P.length - 1][0];
+const MOMENTS = [
+  [2602, "First orbit"], [3414, "Credit line drawn"], [4799, "Debris storm"], [5062, "Fleet lost"],
+  [5420, "Rebuild at far nodes"], [8738, "Power ring trial"], [T1, "Match close"]];
+const PHASES = [[0, "First fleet at 400 km"], [4799, "Debris storm"], [5062, "Fleet lost, cash only"],
+  [5420, "Rebuild near the Moon"], [8738, "Compute plus beamed power"], [T1, "Match closed"]];
+{ let best = null; D.ranks.forEach(r => { if (!best || r[1] < best[1]) best = r });
+  if (best) { MOMENTS.splice(4, 0, [best[0], "Best rank #" + best[1]]); MOMENTS.sort((a, b) => a[0] - b[0]) } }
+
+function le(rows, t, key = r => r[0]) { let lo = 0, hi = rows.length - 1, ans = -1;
+  while (lo <= hi) { const m = (lo + hi) >> 1; if (key(rows[m]) <= t) { ans = m; lo = m + 1 } else hi = m - 1 } return ans }
+const at = (rows, t) => { const i = le(rows, t); return i < 0 ? null : rows[i] };
+const wall = t => new Date((D.clock[0] + D.clock[1] * t) * 1000).toLocaleTimeString("en-US", { timeZone: "America/Los_Angeles", hour: "numeric", minute: "2-digit" });
+const phase = t => PHASES.filter(p => p[0] <= t).pop()[1];
+const nevAt = t => { const r = at(D.nev, t); return r ? r[1] : null };
+
+let cur = T1, playing = false, timer = null;
+
+function show(t, push = true) {
+  cur = Math.max(T0, Math.min(T1, Math.round(t)));
+  const p = at(P, cur) || P[0], [, cash, debt, comp, pow] = p, nev = nevAt(cur), rk = at(D.ranks, cur);
+  $("scrub").value = cur;
+  $("tick").textContent = cur.toLocaleString("en-US");
+  $("clock").textContent = wall(cur) + " PT";
+  $("phase").textContent = phase(cur);
+  $("now").innerHTML = `<b>Tick ${cur.toLocaleString("en-US")}</b> · ${esc(wall(cur))} Pacific · ${esc(phase(cur))}`;
+  if (push) history.replaceState(null, "", "#t=" + cur);
+
+  // KPIs
+  const startNev = nevAt(T0);
+  const fr = at(D.frames, cur), fleet = fr ? fr[1] : [];
+  const working = fleet.filter(a => !(a[3] & 1) && D.nodes[a[1]] && !/pad$/.test(D.nodes[a[1]])).length;
+  const avgH = fleet.length ? fleet.reduce((s, a) => s + a[2], 0) / fleet.length : null;
+  const delta = (v, base) => v === null || base === null ? "" : `<span class="${v >= base ? "up" : "down"}">${v >= base ? "▲" : "▼"} ${money(Math.abs(v - base))}</span> since tick ${T0.toLocaleString("en-US")}`;
+  $("kpis").innerHTML =
+    `<div class="card kpi"><div class="mono muted">Net value</div><div class="v num">${money(nev)}</div><div class="s">${delta(nev, startNev)}</div><div class="s" style="margin-top:8px">${rk ? `Rank <b style="color:var(--ink)">#${rk[1]}</b> of ${rk[2]}` : "Rank not yet sampled"}</div></div>
+     <div class="card kpi"><div class="mono muted">Cash</div><div class="v num">${cash === null ? "Private" : money(cash)}</div><div class="s">${debt >= 1000 ? `Debt ${money(debt)} · interest accruing` : "No borrowing"}</div></div>
+     <div class="card kpi"><div class="mono muted">Revenue to date</div><div class="v num">${money(comp + pow)}</div><div class="s">Compute ${money(comp)} · beamed power ${money(pow)}</div></div>
+     <div class="card kpi"><div class="mono muted">Assets in space</div><div class="v num">${working}<span class="muted" style="font-size:18px;font-weight:500"> / ${fleet.length}</span></div><div class="meter ${avgH === null ? "" : avgH < 50 ? "crit" : avgH < 75 ? "warn" : "ok"}"><i style="width:${avgH || 0}%"></i></div><div class="s">${avgH === null ? "Nothing flying" : "Average health " + avgH.toFixed(0) + "%"}</div></div>`;
+
+  // Chart: the whole recorded window, with a cursor at the current tick
+  const step = Math.max(1, Math.floor(P.length / 320)), hist = [];
+  for (let i = 0; i < P.length; i += step) hist.push({ tick: P[i][0], cash_usd: P[i][1], debt_usd: P[i][2], net_value_usd: nevAt(P[i][0]) });
+  hist.push({ tick: P[P.length - 1][0], cash_usd: P[P.length - 1][1], debt_usd: P[P.length - 1][2], net_value_usd: nevAt(T1) });
+  chart(hist, null);
+  if (cs) { const x = cs.x(cur).toFixed(1); const svg = $("chart");
+    svg.insertAdjacentHTML("beforeend", `<line x1="${x}" x2="${x}" y1="${G.t}" y2="${G.H - G.b}" stroke="#fbb315" stroke-width="1.5"/>`);
+    MOMENTS.forEach(([mt]) => { const mx = cs.x(mt).toFixed(1); svg.insertAdjacentHTML("afterbegin", `<line x1="${mx}" x2="${mx}" y1="${G.t}" y2="${G.H - G.b}" stroke="#3a465a" stroke-dasharray="2 4"/>`) });
+    const hit = svg.querySelector("#hit"); svg.appendChild(hit);
+    hit.onclick = ev => { const r = svg.getBoundingClientRect(), sx = (ev.clientX - r.left) / r.width * G.W; show(T0 + (sx - G.l) / (G.W - G.l - G.r) * (T1 - T0)) } }
+
+  // Fleet, grouped by node
+  const by = {}; fleet.forEach(a => (by[a[1]] = by[a[1]] || []).push(a));
+  const order = Object.keys(by).sort((a, b) => by[b].length - by[a].length);
+  $("fleetsum").textContent = fleet.length ? `${fleet.length} assets at ${order.length} location${order.length > 1 ? "s" : ""}` : "";
+  const col = h => h >= 80 ? "#0aac23" : h >= 65 ? "#7cc443" : h >= 50 ? "#fbb315" : h >= 25 ? "#f18a59" : "#dc3c3d";
+  $("fleet").innerHTML = order.length ? order.map(n => { const g = by[n], h = g.reduce((s, a) => s + a[2], 0) / g.length, tr = g.filter(a => a[3] & 1).length, fl = g.filter(a => a[3] & 2).length;
+    return `<div class="ship"><div class="t"><strong>${esc(D.nodes[n])}</strong>${pill(fl ? fl + " fault" + (fl > 1 ? "s" : "") : tr ? tr + " in transit" : "operating")}</div><p>${g.length} asset${g.length > 1 ? "s" : ""} · average health ${h.toFixed(0)}%</p><div class="dots">${g.map(a => `<i title="${esc(D.labels[a[0]])} · ${a[2]}% · ${a[4]} K${a[3] & 1 ? " · in transit" : ""}${a[3] & 2 ? " · fault" : ""}" style="background:${col(a[2])}${a[3] & 1 ? ";opacity:.45" : ""}"></i>`).join("")}</div></div>` }).join("")
+    : `<div class="empty">Nothing in space at this tick.</div>`;
+
+  // Decisions, actions and events up to this tick
+  const dec = D.decisions.slice(0, le(D.decisions, cur) + 1).slice(-60).reverse();
+  $("decisions").innerHTML = dec.length ? dec.map(x => `<div class="decision"><span class="mono">Tick ${esc(x[0])} · ${esc(wall(x[0]))}${x[3] ? ` · ${esc(x[3])} confidence` : ""}${x[4] ? ` · ${x[4]} action${x[4] > 1 ? "s" : ""}` : ""}</span><strong>${esc(x[1])}</strong><p>${esc(x[2])}</p></div>`).join("") : `<div class="empty">No decisions recorded yet.</div>`;
+  const ai = le(D.actions, cur), sent = D.actions.slice(0, ai + 1);
+  let conf = 0, fail = 0; sent.forEach(a => { if (a[5] !== null && a[5] <= cur) a[6] ? conf++ : fail++ });
+  $("actsum").textContent = sent.length ? `${sent.length.toLocaleString("en-US")} sent · ${conf.toLocaleString("en-US")} confirmed · ${fail} failed` : "";
+  $("actions").innerHTML = sent.length ? sent.slice(-120).reverse().map(a => { const got = a[5] !== null && a[5] <= cur;
+    return `<tr><td class="num">${esc(a[0])}</td><td><b>${esc(a[1] || "update")}</b><small>${esc(a[2])}</small></td><td class="r num">${a[3] === null ? "–" : money(a[3])}</td><td>${pill(got ? (a[6] ? "confirmed" : "failed") : "pending")}</td><td>${got ? `${esc(a[7])}<small>tick ${esc(a[5])}</small>` : `<span class="muted">Not yet received</span>`}</td></tr>` }).join("")
+    : `<tr><td colspan="5" class="empty">No actions sent yet.</td></tr>`;
+  const ev = D.events.slice(0, le(D.events, cur) + 1).slice(-60).reverse();
+  $("events").innerHTML = ev.length ? ev.map(e => `<div class="ev"><span class="mono num">${esc(e[0])}</span><div>${esc(e[1])}<small>${esc(e[2])}</small></div></div>`).join("") : `<div class="empty">No events yet.</div>`;
+
+  // Rank over time, then the final board at the close
+  const rs = D.ranks.filter(r => r[0] <= cur);
+  let lb = "";
+  if (rs.length > 1) { const W = 300, H = 70, hi = Math.max(...D.ranks.map(r => r[1])), x = t => (t - D.ranks[0][0]) / (T1 - D.ranks[0][0]) * W, y = r => 6 + (r - 1) / (hi - 1 || 1) * (H - 12);
+    lb += `<div class="mono muted" style="margin-bottom:6px">Our rank over time (higher is better)</div><svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block"><line x1="0" x2="${W}" y1="${y(1)}" y2="${y(1)}" stroke="#222b3b"/><polyline points="${rs.map(r => x(r[0]).toFixed(1) + "," + y(r[1]).toFixed(1)).join(" ")}" fill="none" stroke="#00a888" stroke-width="2" stroke-linejoin="round"/><text x="2" y="${y(1) + 12}" fill="#9aa7b8" font-size="10">#1</text><text x="2" y="${H - 2}" fill="#9aa7b8" font-size="10">#${hi}</text></svg>` }
+  if (cur >= D.final.tick) { const top = D.final.top, max = Math.max(...top.map(r => r.net_value_usd));
+    lb += `<div class="mono muted" style="margin:12px 0 4px">Final board · ${D.final.count} companies</div>` + top.map(r => `<div class="lb${r.is_us ? " us" : ""}"><span class="muted num">${esc(r.rank)}</span><div><div class="n">${esc(r.name)}${r.is_us ? " · us" : ""}</div><div class="bar" style="width:${Math.max(0, r.net_value_usd / max * 100)}%"></div></div><span class="num">${money(r.net_value_usd)}</span></div>`).join("") }
+  else if (rk) lb += `<div class="s muted" style="margin-top:8px">Rank #${rk[1]} of ${rk[2]} at tick ${rk[0].toLocaleString("en-US")}. Scrub to the close for the final board.</div>`;
+  $("leaderboard").innerHTML = lb || `<div class="empty">The rank was first sampled at tick ${D.ranks.length ? D.ranks[0][0].toLocaleString("en-US") : "–"}.</div>`;
+}
+
+function setPlay(on) { playing = on; $("play").textContent = on ? "❚❚ Pause" : "▶ Play"; clearInterval(timer);
+  if (on) { if (cur >= T1) show(T0); timer = setInterval(() => { if (cur >= T1) return setPlay(false); show(cur + +$("speed").value) }, 120) } }
+
+$("scrub").min = T0; $("scrub").max = T1;
+$("scrub").addEventListener("input", e => show(+e.target.value));
+$("play").addEventListener("click", () => setPlay(!playing));
+$("marks").innerHTML = MOMENTS.map(([t, n]) => `<button data-t="${t}">${esc(n)}<small>${esc(wall(t))}</small></button>`).join("");
+$("marks").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { setPlay(false); show(+b.dataset.t) } });
+$("ticks").innerHTML = MOMENTS.map(([t]) => `<i style="left:${(t - T0) / (T1 - T0) * 100}%"></i>`).join("");
+document.addEventListener("keydown", e => { if (e.target.tagName === "SELECT") return;
+  if (e.key === " ") { e.preventDefault(); setPlay(!playing) }
+  else if (e.key === "ArrowRight" && e.target.id !== "scrub") show(cur + (e.shiftKey ? 150 : 15));
+  else if (e.key === "ArrowLeft" && e.target.id !== "scrub") show(cur - (e.shiftKey ? 150 : 15)) });
+const h = /t=(\d+)/.exec(location.hash);
+show(h ? +h[1] : T1, false);
+</script>
+</body>
+</html>

@@ -192,6 +192,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .shot .txt{padding:20px 22px 22px}
 .shot .txt b{font:600 18px var(--display)}
 .shot .txt p{color:var(--muted);font-size:14.5px;margin-top:6px}
+.shot .txt a,#control .lede a{color:#5cc8ff;text-decoration:underline;text-underline-offset:3px}
 .pill{display:inline-block;font:600 11px var(--mono);letter-spacing:.06em;color:#7fb8ff;background:rgba(74,163,255,.12);padding:4px 9px;border-radius:6px;margin-bottom:10px}
 .codecard{grid-column:span 1;cursor:default}
 .codecard:hover{transform:none}
@@ -427,15 +428,15 @@ footer h2{margin-bottom:24px}
   <div class="wrap">
     <div class="kicker rv">The control room</div>
     <h2 class="rv">What we watched all day.</h2>
-    <p class="lede rv">During the match these dashboards stayed private behind a GitHub sign-in. Here they are as screenshots, with cash hidden as it was live.</p>
+    <p class="lede rv">During the match these dashboards stayed private behind a GitHub sign-in. Both now live here: <a href="replay.html">replay the match tick by tick</a> or <a href="dashboard.html">open the team planner</a>.</p>
     <div class="shots">
       <div class="shot rv" data-full="assets/live-view.jpg">
         <div class="img"><img src="assets/live-view.jpg" alt="Live mission view at $25M" loading="lazy"></div>
-        <div class="txt"><span class="pill">AZURE STATIC WEB APPS</span><br><b>Live mission view</b><p>Value, every decision with its reason, every order with its receipt and the fleet's health. Taken near the peak.</p></div>
+        <div class="txt"><span class="pill">AZURE STATIC WEB APPS</span><br><b>Live mission view</b><p>Value, every decision with its reason, every order with its receipt and the fleet's health. Taken near the peak. <a href="replay.html">Replay the whole match with a time scrubber →</a></p></div>
       </div>
       <div class="shot rv" data-full="assets/planner.jpg">
         <div class="img"><img src="assets/planner.jpg" alt="Team mission planner" loading="lazy"></div>
-        <div class="txt"><span class="pill">AZURE STATIC WEB APPS</span><br><b>Team mission planner</b><p>Our checklist, schedule and setup, built the night before so everyone started from the same page.</p></div>
+        <div class="txt"><span class="pill">AZURE STATIC WEB APPS</span><br><b>Team mission planner</b><p>Our checklist, schedule and setup, built the night before so everyone started from the same page. <a href="dashboard.html">Open the planner →</a></p></div>
       </div>
       <div class="shot codecard rv">
         <pre><span class="c">$ python -m groundseg.replay 2672 2736 --brief</span>
@@ -541,6 +542,8 @@ footer h2{margin-bottom:24px}
       <a class="btn" href="https://github.com/New-Atlantis-Space/new-atlantis-space-race/blob/main/docs/journey.md">The full journey</a>
       <a class="btn" href="demo-2pm.html">The 2 PM demo</a>
       <a class="btn" href="demo.html">The 2:34 PM presentation</a>
+      <a class="btn" href="replay.html">Match replay</a>
+      <a class="btn" href="dashboard.html">Team planner</a>
       <a class="btn" href="https://mntnview-hack.durableintel.com/">About the hackathon</a>
     </div>
     <div class="fine"><span>New Atlantis · Systems of Intelligence hackathon by Durable Intelligence and Anthropic · December 12, 2026</span><span>Built with Claude Code</span></div>
@@ -647,7 +650,7 @@ const vid=$('video');const loadVid=()=>{vid.innerHTML='<iframe src="https://www.
 vid.addEventListener('click',loadVid,{once:true});vid.addEventListener('keydown',e=>{if(e.key==='Enter')loadVid()},{once:true});
 
 /* lightbox */
-const lb=$('lb');document.querySelectorAll('.shot[data-full]').forEach(s=>s.onclick=()=>{lb.querySelector('img').src=s.dataset.full;lb.classList.add('on')});
+const lb=$('lb');document.querySelectorAll('.shot[data-full]').forEach(s=>s.onclick=e=>{if(e.target.closest('a'))return;lb.querySelector('img').src=s.dataset.full;lb.classList.add('on')});
 lb.onclick=()=>lb.classList.remove('on');document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
 
 /* nav + reveal */
