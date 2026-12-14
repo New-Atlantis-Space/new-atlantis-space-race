@@ -192,7 +192,8 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .shot .txt{padding:20px 22px 22px}
 .shot .txt b{font:600 18px var(--display)}
 .shot .txt p{color:var(--muted);font-size:14.5px;margin-top:6px}
-.shot .txt a,#control .lede a{color:#5cc8ff;text-decoration:underline;text-underline-offset:3px}
+a.shot{display:block;color:inherit;text-decoration:none;cursor:pointer}.shot.wide{grid-column:1/-1}.shot.wide .img{aspect-ratio:16/8}
+.shot .go{color:#5cc8ff;white-space:nowrap}
 .pill{display:inline-block;font:600 11px var(--mono);letter-spacing:.06em;color:#7fb8ff;background:rgba(74,163,255,.12);padding:4px 9px;border-radius:6px;margin-bottom:10px}
 .codecard{grid-column:span 1;cursor:default}
 .codecard:hover{transform:none}
@@ -262,7 +263,7 @@ footer h2{margin-bottom:24px}
 <nav id="nav"><div class="wrap">
   <a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="8" fill="#5cc8ff"/><ellipse cx="16" cy="16" rx="15" ry="5" fill="none" stroke="#e9edf5" stroke-width="1.6" transform="rotate(-25 16 16)"/></svg>New Atlantis</a>
   <div class="links">
-    <a href="#game">The game</a><a href="#watch">Video</a><a href="#ride">The day</a><a href="#how">How it worked</a><a href="#control">Dashboards</a><a href="#learned">Lessons</a><a href="#team">Team</a>
+    <a href="#game">The game</a><a href="#watch">Video</a><a href="#ride">The day</a><a href="#how">How it worked</a><a href="#control">Replay</a><a href="#learned">Lessons</a><a href="#team">Team</a>
   </div>
   <a class="btn" href="https://github.com/New-Atlantis-Space/new-atlantis-space-race" style="padding:9px 16px;font-size:14px"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Code</a>
 </div></nav>
@@ -428,16 +429,20 @@ footer h2{margin-bottom:24px}
   <div class="wrap">
     <div class="kicker rv">The control room</div>
     <h2 class="rv">What we watched all day.</h2>
-    <p class="lede rv">During the match these dashboards stayed private behind a GitHub sign-in. Both now live here: <a href="replay.html">replay the match tick by tick</a> or <a href="dashboard.html">open the team planner</a>.</p>
+    <p class="lede rv">During the match our live view stayed private behind a GitHub sign-in. Now anyone can replay it, and the two pages we put on the big screen are kept exactly as they stood.</p>
     <div class="shots">
-      <div class="shot rv" data-full="assets/live-view.jpg">
-        <div class="img"><img src="assets/live-view.jpg" alt="Live mission view at $25M" loading="lazy"></div>
-        <div class="txt"><span class="pill">AZURE STATIC WEB APPS</span><br><b>Live mission view</b><p>Value, every decision with its reason, every order with its receipt and the fleet's health. Taken near the peak. <a href="replay.html">Replay the whole match with a time scrubber →</a></p></div>
-      </div>
-      <div class="shot rv" data-full="assets/planner.jpg">
-        <div class="img"><img src="assets/planner.jpg" alt="Team mission planner" loading="lazy"></div>
-        <div class="txt"><span class="pill">AZURE STATIC WEB APPS</span><br><b>Team mission planner</b><p>Our checklist, schedule and setup, built the night before so everyone started from the same page. <a href="dashboard.html">Open the planner →</a></p></div>
-      </div>
+      <a class="shot link wide rv" href="replay.html">
+        <div class="img"><img src="assets/replay.jpg" alt="The match replay at 5:38 PM, net value $37.4M" loading="lazy"></div>
+        <div class="txt"><span class="pill">MATCH REPLAY · 12:26 TO 6:03 PM</span><br><b>Replay the whole match</b><p>The live mission view, rebuilt from recorded telemetry. Press play or drag the scrubber to watch value, rank, every decision with its reason, every receipt and the health of each station, through the storm, the lost fleet and the rebuild. <span class="go">Open the replay →</span></p></div>
+      </a>
+      <a class="shot link rv" href="demo-2pm.html">
+        <div class="img"><img src="assets/demo-2pm.jpg" alt="The 2 PM demo: our first repair in orbit failed, so we built a shipyard" loading="lazy"></div>
+        <div class="txt"><span class="pill">ON STAGE · 2:00 PM</span><br><b>The 2 PM demo</b><p>$19.2M and rank 4, with the shipyard and the repaired station drawn over Earth. Half an hour before the fleet was lost. <span class="go">Open the demo →</span></p></div>
+      </a>
+      <a class="shot link rv" href="demo.html">
+        <div class="img"><img src="assets/demo-234.jpg" alt="The 2:34 PM presentation" loading="lazy"></div>
+        <div class="txt"><span class="pill">ON STAGE · 2:34 PM</span><br><b>The 2:34 PM presentation</b><p>Given minutes after the chain reaction, with Present mode for the big screen: the $29.8M peak, 2nd place and the crash. <span class="go">Open the presentation →</span></p></div>
+      </a>
       <div class="shot codecard rv">
         <pre><span class="c">$ python -m groundseg.replay 2672 2736 --brief</span>
 
@@ -536,14 +541,11 @@ footer h2{margin-bottom:24px}
     <div class="kicker">Go deeper</div>
     <h2>Everything is in the open repo.</h2>
     <div class="flinks">
-      <a class="btn primary" href="https://github.com/New-Atlantis-Space/new-atlantis-space-race">Code on GitHub</a>
+      <a class="btn primary" href="replay.html">Replay the match</a>
+      <a class="btn" href="https://github.com/New-Atlantis-Space/new-atlantis-space-race">Code on GitHub</a>
       <a class="btn" href="https://www.youtube.com/watch?v=4d4Lpby_KzQ">Video on YouTube</a>
       <a class="btn" href="https://github.com/New-Atlantis-Space/new-atlantis-space-race/blob/main/docs/architecture-notes.md">Architecture notes</a>
       <a class="btn" href="https://github.com/New-Atlantis-Space/new-atlantis-space-race/blob/main/docs/journey.md">The full journey</a>
-      <a class="btn" href="demo-2pm.html">The 2 PM demo</a>
-      <a class="btn" href="demo.html">The 2:34 PM presentation</a>
-      <a class="btn" href="replay.html">Match replay</a>
-      <a class="btn" href="dashboard.html">Team planner</a>
       <a class="btn" href="https://mntnview-hack.durableintel.com/">About the hackathon</a>
     </div>
     <div class="fine"><span>New Atlantis · Systems of Intelligence hackathon by Durable Intelligence and Anthropic · December 12, 2026</span><span>Built with Claude Code</span></div>
@@ -650,7 +652,7 @@ const vid=$('video');const loadVid=()=>{vid.innerHTML='<iframe src="https://www.
 vid.addEventListener('click',loadVid,{once:true});vid.addEventListener('keydown',e=>{if(e.key==='Enter')loadVid()},{once:true});
 
 /* lightbox */
-const lb=$('lb');document.querySelectorAll('.shot[data-full]').forEach(s=>s.onclick=e=>{if(e.target.closest('a'))return;lb.querySelector('img').src=s.dataset.full;lb.classList.add('on')});
+const lb=$('lb');document.querySelectorAll('.shot[data-full]').forEach(s=>s.onclick=e=>{lb.querySelector('img').src=s.dataset.full;lb.classList.add('on')});
 lb.onclick=()=>lb.classList.remove('on');document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
 
 /* nav + reveal */

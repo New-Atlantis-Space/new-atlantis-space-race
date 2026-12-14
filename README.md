@@ -1,6 +1,8 @@
 # SpaceSim
 
 > Public snapshot of New Atlantis's team repository for the Systems of Intelligence hackathon (Space Race), taken December 12, 2026 from commit e41c500. Credentials, recorded match data and private links are excluded.
+>
+> **After the event:** the Azure planner and live view were shut down on December 13. The [project site](https://new-atlantis-space.github.io/new-atlantis-space-race/) tells the story, and the [match replay](https://new-atlantis-space.github.io/new-atlantis-space-race/replay.html) rebuilds the live view from recorded telemetry, cash excluded.
 
 **[New-Atlantis-Space/SpaceSim](https://github.com/New-Atlantis-Space/SpaceSim)** is the team repository. If you cloned before the transfer, [update your existing checkout](docs/team-log.md#updating-an-existing-checkout). You can keep your branches and uncommitted work.
 
@@ -10,7 +12,7 @@ A shared planning workspace for the [Systems of Intelligence hackathon](https://
 
 **Joining the work?** Open the [team board](https://github.com/orgs/New-Atlantis-Space/projects/1) for live status and [Issues](https://github.com/New-Atlantis-Space/SpaceSim/issues) for owners, blockers and acceptance checks. Assign yourself, move your card to In Progress and link your PR or test results before closing. Read the [team log](docs/team-log.md) for decisions, planning notes and agent handoffs. Claim your scope before editing. Live orders have been observed. Do not start a second writer. Check [the mission brief](docs/team-log.md#mission-brief) and [operator handoff](https://github.com/New-Atlantis-Space/SpaceSim/issues/2).
 
-Open the Azure control center (private, team sign-in required) using a GitHub account invited to the planner role. Repository access alone does not assign this role. For an offline copy, open [dashboard.html](dashboard.html) in a browser after cloning. It works offline without a server. Its checkmarks are personal to the browser and may disappear in private browsing. GitHub Issues hold current status. This README provides context. Collaborators and agents should also read [AGENTS.md](AGENTS.md).
+Open the Azure control center (private, team sign-in required) using a GitHub account invited to the planner role. Repository access alone does not assign this role. The offline copy, dashboard.html, was retired from this snapshot after the event. It works offline without a server. Its checkmarks are personal to the browser and may disappear in private browsing. GitHub Issues hold current status. This README provides context. Collaborators and agents should also read [AGENTS.md](AGENTS.md).
 
 ## Working plan
 
